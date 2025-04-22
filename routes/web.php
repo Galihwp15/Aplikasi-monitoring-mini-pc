@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\UbahPasswordController;
 use Illuminate\Support\Facades\Route;
 
 Route::get("/", [SignInController::class, "login"])->middleware("guest");
@@ -23,6 +24,10 @@ Route::prefix("apps")->group(function() {
             Route::prefix("profil")->group(function() {
                 Route::get("/", [ProfilController::class, "index"]);
                 Route::get("/update", [ProfilController::class, "update"]);
+            });
+            Route::prefix("ubah-password")->group(function() {
+                Route::get("/", [UbahPasswordController::class, "index"]);
+                Route::post("/", [UbahPasswordController::class, "store"]);
             });
         });
     });

@@ -27,6 +27,5 @@ class DashboardController extends Controller
 
             return redirect()->to("/apps/master/logout")->with("error", $e->getMessage());
         }
-        return view("apps.master.dashboard");
     }
 }

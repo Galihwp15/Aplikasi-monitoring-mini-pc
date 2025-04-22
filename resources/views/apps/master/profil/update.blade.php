@@ -25,11 +25,9 @@
                 <input type="text" class="form-control" name="role" id="role" placeholder="Masukkan Posisi Anda" value="{{ Auth::user()->role == "teknisi" ? 'Teknisi' : '' }}" disabled>
             </div>
         </div>
-        <div class="card-footer">
-            <button type="submit" class="btn btn-primary w-100">
-                Simpan
-            </button>
-        </div>
     </div>
+    <button type="submit" class="btn btn-primary w-100">
+        Simpan
+    </button>
 
 @endsection

@@ -22,7 +22,6 @@ class ProfilController extends Controller
 
             return redirect()->to("/apps/master/logout")->with("error", $e->getMessage());
         }
-        return view("apps.master.dashboard");
     }
 
     public function update()
@@ -40,6 +39,5 @@ class ProfilController extends Controller
 
             return redirect()->to("/apps/master/logout")->with("error", $e->getMessage());
         }
-        return view("apps.master.dashboard");
     }
 }
