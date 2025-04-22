@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string("nama", 150);
             $table->string("username", 100);
             $table->string('password');
-            $table->enum("role", ["admin", "user"]);
+            $table->enum("role", ["admin", "teknisi", "admincabang"]);
             $table->enum("status", ["1", "0"]);
             $table->timestamps();
         });

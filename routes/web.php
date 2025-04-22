@@ -2,12 +2,10 @@
 
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view("apps.layouts.main");
-});
-
+Route::get("/", [SignInController::class, "login"])->middleware("guest");
 Route::prefix("apps")->group(function() {
     Route::group(["middleware" => ["guest"]], function() {
         Route::prefix("auth")->group(function() {
@@ -22,6 +20,10 @@ Route::prefix("apps")->group(function() {
         Route::prefix("master")->group(function() {
             Route::get("/dashboard", [DashboardController::class, "dashboard"]);
             Route::get("/logout", [SignInController::class, "logout"]);
+            Route::prefix("profil")->group(function() {
+                Route::get("/", [ProfilController::class, "index"]);
+                Route::get("/update", [ProfilController::class, "update"]);
+            });
         });
     });
 });
