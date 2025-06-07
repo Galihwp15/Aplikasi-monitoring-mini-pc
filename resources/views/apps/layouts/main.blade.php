@@ -9,9 +9,13 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Dashboard</title>
+    <title>
+        {{ config('app.name') }} - @stack("judul")
+    </title>
 
     @include("apps.layouts.components.css")
+
+    @stack("apps_css")
 
 </head>
 
@@ -57,6 +61,7 @@
 
     @include("apps.layouts.components.js")
 
+    @stack("apps_js")
 </body>
 
 </html>
