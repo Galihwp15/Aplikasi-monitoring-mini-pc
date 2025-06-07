@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfilController;
@@ -29,6 +30,17 @@ Route::prefix("apps")->group(function() {
                 Route::get("/", [UbahPasswordController::class, "index"]);
                 Route::post("/", [UbahPasswordController::class, "store"]);
             });
+
+            Route::prefix("admin-pusat")->group(function() {
+                Route::get("/", [AdminPusatController::class, "index"]);
+                Route::post("/", [AdminPusatController::class, "store"]);
+                Route::get("/{id}/edit", [AdminPusatController::class, "edit"]);
+                Route::put("/{id}", [AdminPusatController::class, "update"]);
+                Route::delete("/{id}", [AdminPusatController::class, "delete"]);
+                Route::put("/{id}/change-status", [AdminPusatController::class, "change_status"]);
+            });
         });
+
+        Route::get("/logout", [SignInController::class, "logout"]);
     });
 });
