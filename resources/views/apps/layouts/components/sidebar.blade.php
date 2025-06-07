@@ -15,7 +15,8 @@
     <li class="nav-item active">
         <a class="nav-link" href="index.html">
             <i class="fas fa-fw fa-tachometer-alt"></i>
-            <span>Dashboard</span></a>
+            <span>Dashboard</span>
+        </a>
     </li>
 
     <!-- Divider -->
@@ -42,6 +43,12 @@
         </div>
     </li>
 
+    <li class="nav-item active">
+        <a class="nav-link" href="{{ url('/apps/master/wilayah') }}">
+            <i class="fas fa-fw fa-map-marker"></i>
+            <span>Wilayah</span>
+        </a>
+    </li>
     <!-- Nav Item - Utilities Collapse Menu -->
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
