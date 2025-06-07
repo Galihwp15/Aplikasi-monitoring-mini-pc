@@ -27,6 +27,8 @@ class SignInController extends Controller
 
             if (Auth::guard()->attempt($credentials)) {
                 return redirect()->to("/apps/master/dashboard")->with("success", "Selamat Datang! Anda Login Sebagai ");
+            } else {
+                return back()->with("error", "Login Gagal");
             }
 
             DB::commit();
