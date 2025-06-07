@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TeknisiCabangController;
 use App\Http\Controllers\UbahPasswordController;
+use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
 Route::get("/", [SignInController::class, "login"])->middleware("guest");
@@ -58,6 +59,15 @@ Route::prefix("apps")->group(function() {
                 Route::put("/{id}", [TeknisiCabangController::class, "update"]);
                 Route::delete("/{id}", [TeknisiCabangController::class, "delete"]);
                 Route::put("/{id}/change-status", [TeknisiCabangController::class, "change_status"]);
+            });
+
+            Route::prefix("wilayah")->group(function() {
+                Route::get("/", [WilayahController::class, "index"]);
+                Route::post("/", [WilayahController::class, "store"]);
+                Route::get("/{id}/edit", [WilayahController::class, "edit"]);
+                Route::put("/{id}", [WilayahController::class, "update"]);
+                Route::delete("/{id}", [WilayahController::class, "delete"]);
+                Route::put("/{id}/change-status", [WilayahController::class, "change_status"]);
             });
         });
 
