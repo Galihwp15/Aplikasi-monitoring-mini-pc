@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\TeknisiCabangController;
 use App\Http\Controllers\UbahPasswordController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +49,15 @@ Route::prefix("apps")->group(function() {
                 Route::put("/{id}", [AdminCabangController::class, "update"]);
                 Route::delete("/{id}", [AdminCabangController::class, "delete"]);
                 Route::put("/{id}/change-status", [AdminCabangController::class, "change_status"]);
+            });
+
+            Route::prefix("teknisi")->group(function() {
+                Route::get("/", [TeknisiCabangController::class, "index"]);
+                Route::post("/", [TeknisiCabangController::class, "store"]);
+                Route::get("/{id}/edit", [TeknisiCabangController::class, "edit"]);
+                Route::put("/{id}", [TeknisiCabangController::class, "update"]);
+                Route::delete("/{id}", [TeknisiCabangController::class, "delete"]);
+                Route::put("/{id}/change-status", [TeknisiCabangController::class, "change_status"]);
             });
         });
 
