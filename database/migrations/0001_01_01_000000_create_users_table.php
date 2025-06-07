@@ -17,7 +17,10 @@ return new class extends Migration
             $table->string("username", 100);
             $table->string('password');
             $table->enum("role", ["admin", "teknisi", "admincabang"]);
+            $table->string("nomor_hp", 30)->nullable();
+            $table->text("alamat")->nullable();
             $table->enum("status", ["1", "0"]);
+            $table->string("created_by", 50)->nullable();
             $table->timestamps();
         });
 
