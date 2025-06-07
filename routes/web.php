@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminCabangController;
 use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
@@ -38,6 +39,15 @@ Route::prefix("apps")->group(function() {
                 Route::put("/{id}", [AdminPusatController::class, "update"]);
                 Route::delete("/{id}", [AdminPusatController::class, "delete"]);
                 Route::put("/{id}/change-status", [AdminPusatController::class, "change_status"]);
+            });
+
+            Route::prefix("admin-cabang")->group(function() {
+                Route::get("/", [AdminCabangController::class, "index"]);
+                Route::post("/", [AdminCabangController::class, "store"]);
+                Route::get("/{id}/edit", [AdminCabangController::class, "edit"]);
+                Route::put("/{id}", [AdminCabangController::class, "update"]);
+                Route::delete("/{id}", [AdminCabangController::class, "delete"]);
+                Route::put("/{id}/change-status", [AdminCabangController::class, "change_status"]);
             });
         });
 
