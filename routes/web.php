@@ -4,9 +4,12 @@ use App\Http\Controllers\AdminCabangController;
 use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DataMiniPCController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\ProfilSayaController;
 use App\Http\Controllers\TeknisiCabangController;
 use App\Http\Controllers\UbahPasswordController;
+use App\Http\Controllers\UsersWilayahController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
@@ -68,6 +71,34 @@ Route::prefix("apps")->group(function() {
                 Route::put("/{id}", [WilayahController::class, "update"]);
                 Route::delete("/{id}", [WilayahController::class, "delete"]);
                 Route::put("/{id}/change-status", [WilayahController::class, "change_status"]);
+            });
+
+            Route::prefix("mini-pc")->group(function() {
+                Route::get("/", [DataMiniPCController::class, "index"]);
+                Route::post("/", [DataMiniPCController::class, "store"]);
+                Route::get("/{id}/edit", [DataMiniPCController::class, "edit"]);
+                Route::put("/{id}", [DataMiniPCController::class, "update"]);
+                Route::delete("/{id}", [DataMiniPCController::class, "delete"]);
+                Route::put("/{id}/change-status", [DataMiniPCController::class, "change_status"]);
+            });
+
+            Route::prefix("admin-wilayah")->group(function() {
+                Route::get("/", [UsersWilayahController::class, "index"]);
+                Route::post("/", [UsersWilayahController::class, "store"]);
+                Route::get("/{id}/edit", [UsersWilayahController::class, "edit"]);
+                Route::put("/{id}", [UsersWilayahController::class, "update"]);
+                Route::delete("/{id}", [UsersWilayahController::class, "delete"]);
+                Route::put("/{id}/change-status", [UsersWilayahController::class, "change_status"]);
+            });
+
+            Route::prefix("ubah-profil")->group(function() {
+                Route::get("/", [ProfilSayaController::class, "index"]);
+                Route::put("/{id}", [ProfilSayaController::class, "update"]);
+            });
+
+            Route::prefix("ubah-password")->group(function() {
+                Route::get("/", [UbahPasswordController::class, "indexAdmin"]);
+                Route::put("/{id}", [UbahPasswordController::class, "updateAdmin"]);
             });
         });
 
