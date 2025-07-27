@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\TestWebSocket;
 use App\Http\Controllers\AdminCabangController;
 use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\Auth\SignInController;
@@ -12,6 +13,9 @@ use App\Http\Controllers\UbahPasswordController;
 use App\Http\Controllers\UsersWilayahController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/save-token', [DashboardController::class, 'saveToken']);
+Route::post('/send-notification', [DashboardController::class, 'sendNotification']);
 
 Route::get("/", [SignInController::class, "login"])->middleware("guest");
 Route::prefix("apps")->group(function() {
@@ -99,6 +103,14 @@ Route::prefix("apps")->group(function() {
             Route::prefix("ubah-password")->group(function() {
                 Route::get("/", [UbahPasswordController::class, "indexAdmin"]);
                 Route::put("/{id}", [UbahPasswordController::class, "updateAdmin"]);
+            });
+
+            Route::prefix("monitoring")->group(function() {
+                Route::prefix("mini-pc")->group(function() {
+                    Route::get("/{id}", function() {
+                        return view("apps.master.monitoring.mini-pc.detail");
+                    });
+                });
             });
         });
 

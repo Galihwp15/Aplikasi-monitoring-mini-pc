@@ -9,9 +9,14 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
+
     <title>
         {{ config('app.name') }} - @stack("judul")
     </title>
+
+    <!-- Tambahkan di <head> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 
     @include("apps.layouts.components.css")
 

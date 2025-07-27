@@ -21,6 +21,7 @@ return new class extends Migration
             $table->text("alamat")->nullable();
             $table->enum("status", ["1", "0"]);
             $table->string("created_by", 50)->nullable();
+            $table->string("device_token", 100)->nullable();
             $table->timestamps();
         });
 

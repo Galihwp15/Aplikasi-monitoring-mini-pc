@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\TestWebSocket;
 use App\Models\MiniPC;
 use App\Models\UsersWilayah;
 use App\Models\Wilayah;
@@ -51,6 +52,8 @@ class DataMiniPCController extends Controller
                 "users_wilayah_id" => $request->users_wilayah_id,
                 "wilayah_id" => $request->wilayah_id
             ]);
+
+            broadcast(new TestWebSocket("Mini PC Baru"));
 
             DB::commit();
 

@@ -67,3 +67,7 @@
 </a>
 
 @endsection
+
+@section("navigation")
+    @include("apps.layouts.components.navigation")
+@endsection

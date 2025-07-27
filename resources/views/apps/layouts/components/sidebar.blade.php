@@ -54,6 +54,22 @@
     </li>
     <!-- Nav Item - Utilities Collapse Menu -->
     <li class="nav-item">
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRiwayat"
+            aria-expanded="true" aria-controls="collapseRiwayat">
+            <i class="fas fa-fw fa-book"></i>
+            <span>Riwayat</span>
+        </a>
+        <div id="collapseRiwayat" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Notifikasi</a>
+                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Kendala Mini PC</a>
+                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Penanganan</a>
+                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Aktifitas Login</a>
+            </div>
+        </div>
+    </li>
+
+    <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
             aria-expanded="true" aria-controls="collapseUtilities">
             <i class="fas fa-fw fa-users"></i>
