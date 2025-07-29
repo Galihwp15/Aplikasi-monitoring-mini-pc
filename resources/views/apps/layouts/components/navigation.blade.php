@@ -7,7 +7,7 @@
         <i class="fa fa-bar-chart"></i>
         Statistik
     </a>
-    <a href="#">
+    <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}">
         <i class="fa fa-bell"></i>
         Riwayat Notifikasi
     </a>

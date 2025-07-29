@@ -111,6 +111,12 @@ Route::prefix("apps")->group(function() {
                         return view("apps.master.monitoring.mini-pc.detail");
                     });
                 });
+
+                Route::prefix("riwayat-notifikasi")->group(function() {
+                    Route::get("/", function() {
+                        return view("apps.master.monitoring.riwayat-notifikasi.index");
+                    });
+                });
             });
         });
 
