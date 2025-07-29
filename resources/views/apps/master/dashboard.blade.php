@@ -20,12 +20,12 @@
 </div>
 @endif
 
-<form method="POST" action="{{ secure_asset('/send-notification') }}">
+{{-- <form method="POST" action="{{ secure_asset('/send-notification') }}">
     @csrf
     <input type="hidden" name="title" value="ACC Berhasil">
     <input type="hidden" name="body" value="Permintaanmu telah di ACC!">
     <button type="submit" class="btn btn-success">ACC Sekarang</button>
-</form>
+</form> --}}
 
 
 <!-- Content Row -->

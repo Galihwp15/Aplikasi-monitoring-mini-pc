@@ -42,6 +42,7 @@ class SignInController extends Controller
                 ]);
 
                 DB::commit();
+
                 return redirect()
                     ->to('/apps/master/dashboard')
                     ->with('success', 'Selamat Datang! Anda Login Sebagai ' . Auth::user()->username);
