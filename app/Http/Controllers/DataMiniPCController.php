@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Events\TestWebSocket;
 use App\Models\MiniPC;
+use App\Models\Notifikasi;
 use App\Models\UsersWilayah;
 use App\Models\Wilayah;
 use Illuminate\Http\Request;
@@ -12,11 +13,12 @@ use Illuminate\Support\Facades\DB;
 
 class DataMiniPCController extends Controller
 {
-    protected $mini_pc;
+    protected $mini_pc, $notifikasi;
 
     public function __construct()
     {
         $this->mini_pc = new MiniPC();
+        $this->notifikasi = new Notifikasi();
     }
 
     public function index()

@@ -77,7 +77,7 @@
                 </div>
 
                 <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">{{ $item['nama_mini_pc'] }}</span>
+                    <span class="truncate" title="Mini PC Alpha-01">{{ $item['mini_pc']['nama_mini_pc'] }}</span>
                     <span>
                         {{ \Carbon\Carbon::parse($item['tanggal_notifikasi'])->translatedFormat('d F Y H:i:s') }}
                     </span>
