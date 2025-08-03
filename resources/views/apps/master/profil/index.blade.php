@@ -15,7 +15,7 @@
                 <strong>{{ Auth::user()->nama }}</strong>
                 <br>
                 <small>
-                    Teknisi Cirebon Daop 3
+                    Teknisi {{ Auth::user()->teknisi_wilayah->wilayah->golongan }} - {{ Auth::user()->teknisi_wilayah->wilayah->daerah }}
                 </small>
             </div>
             <div class="col-1 d-flex align-items-center justify-content-center">

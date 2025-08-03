@@ -1,5 +1,5 @@
 <div class="bottom-nav">
-    <a href="{{ url('/apps/master/dashboard') }}" class="active">
+    <a href="{{ url('/apps/master/dashboard') }}" class="{{ request()->is('apps/master/dashboard') ? 'active' : '' }}">
         <i class="fa fa-dashboard"></i>
         Beranda
     </a>
@@ -7,11 +7,11 @@
         <i class="fa fa-book"></i>
         Pengerjaan
     </a>
-    <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}">
+    <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}" class="{{ request()->is('apps/master/riwayat-notifikasi') ? 'active' : '' }}">
         <i class="fa fa-bell"></i>
         Riwayat Notifikasi
     </a>
-    <a href="{{ url('/apps/master/profil') }}">
+    <a href="{{ url('/apps/master/profil') }}" class="{{ request()->is('apps/master/profil') ? 'active' : '' }}">
         <i class="fa fa-user"></i>
         Akun
     </a>

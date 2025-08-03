@@ -49,7 +49,7 @@
 <p>
     Wilayah Penempatan :
     <strong>
-        Indramayu
+        {{ Auth::user()->teknisi_wilayah->wilayah->daerah }}
     </strong>
 </p>
 

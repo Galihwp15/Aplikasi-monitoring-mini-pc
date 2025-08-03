@@ -8,26 +8,13 @@
                 placeholder="Masukkan Nama Mini PC" value="{{ $edit['nama_mini_pc'] }}">
         </div>
         <div class="form-group">
-            <label for="users_wilayah_id" class="form-label"> Admin Wilayah </label>
-            <select name="users_wilayah_id" class="form-control" id="users_wilayah_id">
-                <option value="">- Pilih -</option>
-                @foreach ($users_wilayah as $item)
-                <option value="{{ $item["id"] }}" {{ $edit["users_wilayah_id"] == $item['id'] ? 'selected' : '' }} >
-                    {{ $item["users"]["nama"] }}
-                </option>
-                @endforeach
-            </select>
+            <label for="tanggal_pembelian" class="form-label"> Tanggal Pembelian </label>
+            <input type="datetime-local" class="form-control" name="tanggal_pembelian" id="tanggal_pembelian" value="{{ $edit['tanggal_pembelian'] }}">
         </div>
         <div class="form-group">
-            <label for="wilayah_id" class="form-label"> Daerah / Wilayah </label>
-            <select name="wilayah_id" id="wilayah_id" class="form-control">
-                <option value="">- Pilih -</option>
-                @foreach ($wilayah as $item)
-                <option value="{{ $item->id }}" {{ $edit['wilayah_id'] == $item["id"] ? 'selected' : '' }}>
-                    {{ $item->golongan }} - {{ $item->daerah }}
-                </option>
-                @endforeach
-            </select>
+            <label for="spesifikasi" class="form-label"> Spesifikasi </label>
+            <textarea name="spesifikasi" class="form-control" id="spesifikasi" rows="5"
+                placeholder="Masukkan Spesifikasi">{{ $edit['spesifikasi'] }}</textarea>
         </div>
     </div>
     <div class="modal-footer">

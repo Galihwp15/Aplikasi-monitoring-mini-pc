@@ -7,17 +7,16 @@ use App\Models\MiniPC;
 use App\Models\UsersWilayah;
 use App\Models\Wilayah;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DataMiniPCController extends Controller
 {
-    protected $mini_pc, $wilayah, $users_wilayah;
+    protected $mini_pc;
 
     public function __construct()
     {
         $this->mini_pc = new MiniPC();
-        $this->wilayah = new Wilayah();
-        $this->users_wilayah = new UsersWilayah();
     }
 
     public function index()
@@ -27,8 +26,6 @@ class DataMiniPCController extends Controller
             DB::beginTransaction();
 
             $data["mini_pc"] = $this->mini_pc->get();
-            $data["wilayah"] = $this->wilayah->get();
-            $data["users_wilayah"] = $this->users_wilayah->get();
 
             DB::commit();
 
@@ -49,11 +46,12 @@ class DataMiniPCController extends Controller
 
             $this->mini_pc->create([
                 "nama_mini_pc" => $request->nama_mini_pc,
-                "users_wilayah_id" => $request->users_wilayah_id,
-                "wilayah_id" => $request->wilayah_id
+                "wilayah_id" => Auth::user()->users_wilayah->wilayah->id,
+                "tanggal_pembelian" => $request->tanggal_pembelian,
+                "spesifikasi" => $request->spesifikasi
             ]);
 
-            broadcast(new TestWebSocket("Mini PC Baru"));
+            // broadcast(new TestWebSocket("Mini PC Baru"));
 
             DB::commit();
 
@@ -120,8 +118,6 @@ class DataMiniPCController extends Controller
 
             DB::beginTransaction();
 
-            $data["wilayah"] = $this->wilayah->get();
-            $data["users_wilayah"] = $this->users_wilayah->get();
             $data["edit"] = $this->mini_pc->where("id", $id)->first();
 
             DB::commit();
@@ -143,8 +139,8 @@ class DataMiniPCController extends Controller
 
             $this->mini_pc->where("id", $id)->update([
                 "nama_mini_pc" => $request->nama_mini_pc,
-                "users_wilayah_id" => $request->users_wilayah_id,
-                "wilayah_id" => $request->wilayah_id
+                "tanggal_pembelian" => $request->tanggal_pembelian,
+                "spesifikasi" => $request->spesifikasi
             ]);
 
             DB::commit();

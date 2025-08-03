@@ -15,8 +15,9 @@ return new class extends Migration
             $table->uuid("id", 50)->primary();
             $table->string("nama_mini_pc", 50);
             $table->enum("status", ["1", "0"])->default("0");
-            $table->string("users_wilayah_id", 50);
             $table->string("wilayah_id", 50);
+            $table->dateTime("tanggal_pembelian");
+            $table->text("spesifikasi")->nullable();
             $table->timestamps();
         });
     }

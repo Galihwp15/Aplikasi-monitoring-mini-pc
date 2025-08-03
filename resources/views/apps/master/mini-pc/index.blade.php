@@ -33,7 +33,6 @@
                     <tr>
                         <th class="text-center">No</th>
                         <th>Nama Mini PC</th>
-                        <th>Admin Wilayah</th>
                         <th>Wilayah</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Aksi</th>
@@ -47,7 +46,6 @@
                     <tr>
                         <td class="text-center">{{ ++$nomer }}.</td>
                         <td>{{ $item['nama_mini_pc'] }}</td>
-                        <td>{{ $item['admin_wilayah']['users']['nama'] }}</td>
                         <td>{{ $item['wilayah']['daerah'] }} - {{ $item['wilayah']['golongan'] }}</td>
                         <td class="text-center">
                             @if ($item['status'] == "1")
@@ -114,26 +112,12 @@
                         <input type="text" class="form-control" name="nama_mini_pc" id="nama_mini_pc" placeholder="Masukkan Nama Mini PC">
                     </div>
                     <div class="form-group">
-                        <label for="users_wilayah_id" class="form-label"> Admin Wilayah </label>
-                        <select name="users_wilayah_id" class="form-control" id="users_wilayah_id">
-                            <option value="">- Pilih -</option>
-                            @foreach ($users_wilayah as $item)
-                                <option value="{{ $item["id"] }}">
-                                    {{ $item["users"]["nama"] }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <label for="tanggal_pembelian" class="form-label"> Tanggal Pembelian </label>
+                        <input type="datetime-local" class="form-control" name="tanggal_pembelian" id="tanggal_pembelian">
                     </div>
                     <div class="form-group">
-                        <label for="wilayah_id" class="form-label"> Daerah / Wilayah </label>
-                        <select name="wilayah_id" id="wilayah_id" class="form-control">
-                            <option value="">- Pilih -</option>
-                            @foreach ($wilayah as $item)
-                                <option value="{{ $item->id }}">
-                                    {{ $item->golongan }} - {{ $item->daerah }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <label for="spesifikasi" class="form-label"> Spesifikasi </label>
+                        <textarea name="spesifikasi" class="form-control" id="spesifikasi" rows="5" placeholder="Masukkan Spesifikasi"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">

@@ -19,11 +19,6 @@ class MiniPC extends Model
 
     public $timestamps = false;
 
-    public function admin_wilayah()
-    {
-        return $this->belongsTo(UsersWilayah::class, "users_wilayah_id");
-    }
-
     public function wilayah()
     {
         return $this->belongsTo(Wilayah::class, "wilayah_id");

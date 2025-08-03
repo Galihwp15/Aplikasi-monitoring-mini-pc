@@ -53,7 +53,7 @@ class TeknisiWilayahController extends Controller
                 "password" => bcrypt("teknisi123"),
                 "nomor_hp" => empty($request->nomor_hp) ? null : $request->nomor_hp,
                 "alamat" => empty($request->alamat) ? null : $request->alamat,
-                "role" => "admincabang",
+                "role" => "teknisi",
                 "created_by" => Auth::user()->id
             ]);
 

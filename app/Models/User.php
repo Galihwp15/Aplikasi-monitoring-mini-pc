@@ -19,4 +19,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo(UsersWilayah::class, "id", "users_id");
     }
+
+    public function teknisi_wilayah()
+    {
+        return $this->belongsTo(TeknisiWilayah::class, "id", "users_id");
+    }
 }
