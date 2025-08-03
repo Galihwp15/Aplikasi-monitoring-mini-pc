@@ -116,9 +116,7 @@ Route::prefix("apps")->group(function () {
 
             Route::prefix("monitoring")->group(function () {
                 Route::prefix("mini-pc")->group(function () {
-                    Route::get("/{id}", function () {
-                        return view("apps.master.monitoring.mini-pc.detail");
-                    });
+                    Route::get("/{id}", [DataMiniPCController::class, "show"]);
                 });
 
                 Route::prefix("riwayat-notifikasi")->group(function () {

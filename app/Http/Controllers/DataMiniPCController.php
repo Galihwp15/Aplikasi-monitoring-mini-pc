@@ -154,4 +154,23 @@ class DataMiniPCController extends Controller
             return back()->with("error", $e->getMessage());
         }
     }
+
+    public function show($id)
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $data["detail"] = $this->mini_pc->where("id", $id)->first();
+
+            DB::commit();
+
+            return view("apps.master.monitoring.mini-pc.detail", $data);
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return back()->with("error", $e->getMessage());
+        }
+    }
 }

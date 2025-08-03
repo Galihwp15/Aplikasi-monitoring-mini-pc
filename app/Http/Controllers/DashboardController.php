@@ -81,6 +81,10 @@ class DashboardController extends Controller
                 $data["mini_pc"] = $this->mini_pc->where("status", "1")->count();
             } else if (Auth::user()->role == "teknisi") {
 
+                $data["mini_pc"] = $this->mini_pc
+                    ->where("wilayah_id", Auth::user()->teknisi_wilayah->wilayah->id)
+                    ->get();
+
             } else if (Auth::user()->role == "admincabang") {
                 $data["aktifitas_akun"] = $this->aktifitas_akun
                     ->where("role", "teknisi")
@@ -103,9 +107,8 @@ class DashboardController extends Controller
             if (Auth::user()->role == "admin") {
                 return view("apps.master.dashboard", $data);
             } else if (Auth::user()->role == "teknisi") {
-                return view("apps.master.dashboard-teknisi");
+                return view("apps.master.dashboard-teknisi", $data);
             } else if (Auth::user()->role == "admincabang") {
-
                 return view("apps.master.dashboard-admin-cabang", $data);
             }
         } catch (\Exception $e) {

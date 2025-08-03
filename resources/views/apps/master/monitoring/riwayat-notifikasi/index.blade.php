@@ -107,52 +107,6 @@
     <p class="mt-3 mb-0" style="font-size: 22px;">Tidak Ada Riwayat Notifikasi</p>
 </div>
 @endforelse
-{{-- <div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-danger">Notifikasi Permasalahan</strong>
-                    <span class="badge-outline kendala">Kendala</span>
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-
-                <hr>
-
-                <small>
-                    <strong>Catatan:</strong>
-                    <br>
-                    Suhu : 50 Derajat, Memori : 100, Hardisk : 10
-                </small>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-success">Notifikasi Perbaikan</strong>
-                    <span class="badge-outline">Selesai</span>
-                    <!-- atau: <span class="badge-outline kendala">Kendala</span> -->
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> --}}
 
 @endsection
 

@@ -14,36 +14,36 @@
             <div class="card-body">
                 <div class="text-center">
                     <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
+                    <h5 class="card-title">{{ $detail->nama_mini_pc }}</h5>
                 </div>
 
                 <hr>
                 <div class="form-group">
                     <label for="">Status Mini PC</label>
                     <br>
-                    <span class="badge bg-success">
-                        Aktif
+                    <span class="badge bg-{{ $detail['status'] == "1" ? 'success' : 'danger' }}">
+                        {{ $detail->status == "1" ? "Tidak Kendala" : "Terdapat Kendala" }}
                     </span>
                 </div>
                 <div class="form-group mt-3">
                     <label for="">Wilayah</label>
                     <br>
                     <span>
-                        Indramayu
-                    </span>
-                </div>
-                <div class="form-group mt-3">
-                    <label for="">Tahun Pembelian</label>
-                    <br>
-                    <span>
-                        2020
+                        {{ $detail->wilayah->daerah }}
                     </span>
                 </div>
                 <div class="form-group mt-3">
                     <label for="">Tanggal Pembelian</label>
                     <br>
                     <span>
-                        29 September
+                        {{ \Carbon\Carbon::parse($detail['tanggal_pembelian'])->translatedFormat('d F Y H:i:s') }}
+                    </span>
+                </div>
+                <div class="form-group mt-3">
+                    <label for="">Spesifikasi</label>
+                    <br>
+                    <span>
+                        {{ $detail->spesifikasi }}
                     </span>
                 </div>
                 <hr>

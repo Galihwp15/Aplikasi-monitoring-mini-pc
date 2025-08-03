@@ -72,125 +72,27 @@
 </form>
 
 <div class="row mt-3">
+    @forelse ($mini_pc as $item)
     <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
+        <a href="{{ url('/apps/master/monitoring/mini-pc/' . $item['id']) }}" style="text-decoration: none">
             <div class="card text-center shadow card-hover">
                 <div class="card-body">
                     <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
+                    <h5 class="card-title">{{ $item["nama_mini_pc"] }}</h5>
 
-                    <span class="badge badge-status border border-success text-success">
-                        Tidak Kendala
+                    <span class="badge badge-status border border-{{ $item['status'] == '1' ? 'success' : 'danger' }} text-{{ $item['status'] == "1" ? 'success' : 'danger' }}">
+                        {{ $item['status'] == "1" ? "Tidak" : "Terdapat" }} Kendala
                     </span>
                 </div>
             </div>
         </a>
     </div>
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-danger text-danger">
-                        Terdapat Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
+    @empty
+    <div class="d-flex flex-column align-items-center justify-content-center" style="height: 50vh;">
+        <i class="fas fa-laptop" style="font-size: 100px; color: #ccc;"></i>
+        <p class="mt-3 mb-0" style="font-size: 22px;">Tidak Ada Data Mini PC</p>
     </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-danger text-danger">
-                        Terdapat Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-success text-success">
-                        Tidak Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-success text-success">
-                        Tidak Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-danger text-danger">
-                        Terdapat Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-danger text-danger">
-                        Terdapat Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <a href="{{ url('/apps/master/monitoring/mini-pc/1') }}" style="text-decoration: none">
-            <div class="card text-center shadow card-hover">
-                <div class="card-body">
-                    <i class="fa fa-book fa-3x mb-3"></i>
-                    <h5 class="card-title">Mini PC A</h5>
-
-                    <span class="badge badge-status border border-success text-success">
-                        Tidak Kendala
-                    </span>
-                </div>
-            </div>
-        </a>
-    </div>
-
+    @endforelse
 </div>
 
 @endsection
