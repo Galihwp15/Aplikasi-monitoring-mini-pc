@@ -41,7 +41,9 @@
                 <a class="collapse-item" href="{{ url('/apps/master/mini-pc') }}">
                     Data Mini PC
                 </a>
-                <a class="collapse-item" href="cards.html">Cards</a>
+                <a class="collapse-item" href="{{ url('/apps/master/pengajuan-password') }}">
+                    Data Pengajuan Password
+                </a>
             </div>
         </div>
     </li>

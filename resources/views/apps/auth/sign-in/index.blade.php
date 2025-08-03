@@ -30,11 +30,11 @@
                 <div class="col-md-6 col-lg-5">
                     @if (session("success"))
                     <div class="alert alert-success" role="alert">
-                        {{ session("success") }}
+                        <strong>Berhasil</strong>, {{ session("success") }}
                     </div>
                     @elseif(session("error"))
                     <div class="alert alert-danger" role="alert">
-                        {{ session("error") }}
+                        <strong>Gagal</strong>, {{ session("error") }}
                     </div>
                     @endif
                     <div class="login-wrap p-4 p-md-5">
@@ -45,11 +45,15 @@
                         <form action="{{ url('/apps/auth/sign-in') }}" class="login-form" method="POST">
                             @csrf
                             <div class="form-group">
-                                <input type="text" name="username" class="form-control rounded-left" placeholder="Username" required>
+                                <input type="text" name="username" class="form-control rounded-left"
+                                    placeholder="Username" required>
                             </div>
                             <div class="form-group d-flex">
-                                <input type="password" name="password" class="form-control rounded-left" placeholder="Password"
-                                    required>
+                                <input type="password" name="password" class="form-control rounded-left"
+                                    placeholder="Password" required>
+                            </div>
+                            <div class="form-group d-flex justify-content-end">
+                                <a href="{{ url('/lupa-password') }}">Lupa Password</a>
                             </div>
                             <div class="form-group">
                                 <button type="submit" class="btn btn-primary rounded submit p-3 px-5">

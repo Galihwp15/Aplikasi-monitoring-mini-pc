@@ -4,8 +4,8 @@
         Beranda
     </a>
     <a href="#">
-        <i class="fa fa-bar-chart"></i>
-        Statistik
+        <i class="fa fa-book"></i>
+        Pengerjaan
     </a>
     <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}">
         <i class="fa fa-bell"></i>
