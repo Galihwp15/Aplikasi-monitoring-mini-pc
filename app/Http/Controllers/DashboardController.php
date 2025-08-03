@@ -77,6 +77,8 @@ class DashboardController extends Controller
                 return view("apps.master.dashboard", $data);
             } else if (Auth::user()->role == "teknisi") {
                 return view("apps.master.dashboard-teknisi");
+            } else if (Auth::user()->role == "admincabang") {
+                return view("apps.master.dashboard-admin-cabang", $data);
             }
         } catch (\Exception $e) {
 

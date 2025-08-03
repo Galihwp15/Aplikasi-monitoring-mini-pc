@@ -44,15 +44,15 @@
                     @php
                     $nomer = 0
                     @endphp
-                    @foreach ($teknisi as $item)
+                    @foreach ($teknisi_wilayah as $item)
                     <tr>
                         <td class="text-center">{{ ++$nomer }}.</td>
-                        <td>{{ $item['nama'] }}</td>
-                        <td>{{ $item['username'] }}</td>
-                        <td class="text-center">{{ $item['nomor_hp'] ? $item['nomor_hp'] : '-' }}</td>
-                        <td>{{ $item['alamat'] }}</td>
+                        <td>{{ $item['users']['nama'] }}</td>
+                        <td>{{ $item['users']['username'] }}</td>
+                        <td class="text-center">{{ $item['users']['nomor_hp'] ? $item['users']['nomor_hp'] : '-' }}</td>
+                        <td>{{ $item['users']['alamat'] }}</td>
                         <td class="text-center">
-                            @if ($item['status'] == "1")
+                            @if ($item['users']['status'] == "1")
                             <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
                                 method="POST">
                                 @csrf
@@ -62,7 +62,7 @@
                                     <i class="fa fa-times"></i> Non - Aktifkan
                                 </button>
                             </form>
-                            @elseif($item['status'] == "0")
+                            @elseif($item['users']['status'] == "0")
                             <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
                                 method="POST">
                                 @csrf
@@ -126,6 +126,17 @@
                             placeholder="Masukkan Nomor Handphone">
                     </div>
                     <div class="form-group">
+                        <label for="wilayah" class="form-label"> Wilayah </label>
+                        <select name="wilayah" class="form-control" id="wilayah">
+                            <option value="">- Pilih Wilayah -</option>
+                            @foreach ($wilayah as $item)
+                                <option value="{{ $item['id'] }}">
+                                    {{ $item["golongan"] }} - {{ $item['daerah'] }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label for="alamat" class="form-label"> Alamat </label>
                         <textarea name="alamat" class="form-control" id="alamat" rows="5"
                             placeholder="Masukkan Alamat"></textarea>
@@ -172,17 +183,17 @@
 
 <script type="text/javascript">
     function editData(id) {
-            $.ajax({
-                url: "{{ url('/apps/master/teknisi') }}" + "/" + id + "/edit",
-                type: "GET",
-                success: function(response) {
-                    $("#modal-content-edit").html(response)
-                },
-                error: function(error) {
-                    console.log(error);
-                }
-            });
-        }
+        $.ajax({
+            url: "{{ url('/apps/master/teknisi') }}" + "/" + id + "/edit",
+            type: "GET",
+            success: function(response) {
+                $("#modal-content-edit").html(response)
+            },
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
 </script>
 
 @endpush

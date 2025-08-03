@@ -9,9 +9,8 @@ use App\Http\Controllers\DataMiniPCController;
 use App\Http\Controllers\PengajuanLupaPasswordController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\ProfilSayaController;
-use App\Http\Controllers\TeknisiCabangController;
+use App\Http\Controllers\TeknisiWilayahController;
 use App\Http\Controllers\UbahPasswordController;
-use App\Http\Controllers\UsersWilayahController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
@@ -67,12 +66,12 @@ Route::prefix("apps")->group(function () {
             });
 
             Route::prefix("teknisi")->group(function () {
-                Route::get("/", [TeknisiCabangController::class, "index"]);
-                Route::post("/", [TeknisiCabangController::class, "store"]);
-                Route::get("/{id}/edit", [TeknisiCabangController::class, "edit"]);
-                Route::put("/{id}", [TeknisiCabangController::class, "update"]);
-                Route::delete("/{id}", [TeknisiCabangController::class, "delete"]);
-                Route::put("/{id}/change-status", [TeknisiCabangController::class, "change_status"]);
+                Route::get("/", [TeknisiWilayahController::class, "index"]);
+                Route::post("/", [TeknisiWilayahController::class, "store"]);
+                Route::get("/{id}/edit", [TeknisiWilayahController::class, "edit"]);
+                Route::put("/{id}", [TeknisiWilayahController::class, "update"]);
+                Route::delete("/{id}", [TeknisiWilayahController::class, "delete"]);
+                Route::put("/{id}/change-status", [TeknisiWilayahController::class, "change_status"]);
             });
 
             Route::prefix("wilayah")->group(function () {
@@ -91,15 +90,6 @@ Route::prefix("apps")->group(function () {
                 Route::put("/{id}", [DataMiniPCController::class, "update"]);
                 Route::delete("/{id}", [DataMiniPCController::class, "delete"]);
                 Route::put("/{id}/change-status", [DataMiniPCController::class, "change_status"]);
-            });
-
-            Route::prefix("admin-wilayah")->group(function () {
-                Route::get("/", [UsersWilayahController::class, "index"]);
-                Route::post("/", [UsersWilayahController::class, "store"]);
-                Route::get("/{id}/edit", [UsersWilayahController::class, "edit"]);
-                Route::put("/{id}", [UsersWilayahController::class, "update"]);
-                Route::delete("/{id}", [UsersWilayahController::class, "delete"]);
-                Route::put("/{id}/change-status", [UsersWilayahController::class, "change_status"]);
             });
 
             Route::prefix("ubah-profil")->group(function () {

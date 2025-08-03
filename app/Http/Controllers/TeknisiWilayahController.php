@@ -9,15 +9,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class UsersWilayahController extends Controller
+class TeknisiWilayahController extends Controller
 {
-    protected $users_wilayah, $users, $wilayah;
+    protected $users, $wilayah, $teknisi_wilayah;
 
     public function __construct()
     {
         $this->users = new User();
         $this->wilayah = new Wilayah();
-        $this->users_wilayah = new UsersWilayah();
+        $this->teknisi_wilayah = new UsersWilayah();
     }
 
     public function index()
@@ -26,13 +26,12 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $data["users"] = $this->users->where("status", "1")->get();
-            $data["wilayah"] = $this->wilayah->where("status", "1")->get();
-            $data["users_wilayah"] = $this->users_wilayah->get();
+            $data["teknisi_wilayah"] = $this->teknisi_wilayah->get();
+            $data["wilayah"] = $this->wilayah->get();
 
             DB::commit();
 
-            return view("apps.master.admin-wilayah.index", $data);
+            return view("apps.master.teknisi.index", $data);
         } catch (\Exception $e) {
 
             DB::rollBack();
@@ -47,9 +46,19 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $this->users_wilayah->create([
-                "users_id" => $request->users_id,
-                "wilayah_id" => $request->wilayah_id,
+            $teknisi_wilayah = $this->users->create([
+                "nama" => $request->nama,
+                "username" => $request->username,
+                "password" => bcrypt("teknisi123"),
+                "nomor_hp" => empty($request->nomor_hp) ? null : $request->nomor_hp,
+                "alamat" => empty($request->alamat) ? null : $request->alamat,
+                "role" => "admincabang",
+                "created_by" => Auth::user()->id
+            ]);
+
+            $this->teknisi_wilayah->create([
+                "users_id" => $teknisi_wilayah["id"],
+                "wilayah_id" => $request->wilayah,
                 "create_by" => Auth::user()->id,
                 "status" => "1"
             ]);
@@ -71,14 +80,16 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $cek = $this->users_wilayah->where("id", $id)->first();
+            $cek = $this->teknisi_wilayah->where("id", $id)->first();
 
-            if ($cek["status"] == "1") {
-                $cek->update([
+            $cek_users = $this->users->where("id", $cek->users_id)->first();
+
+            if ($cek_users["status"] == "1") {
+                $cek_users->update([
                     "status" => "0"
                 ]);
-            } else if ($cek["status"] == "0") {
-                $cek->update([
+            } else if ($cek_users["status"] == "0") {
+                $cek_users->update([
                     "status" => "1"
                 ]);
             }
@@ -100,7 +111,11 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $this->admin_pusat->where("id", $id)->delete();
+            $cek = $this->teknisi_wilayah->where("id", $id)->first();
+
+            $this->users->where("id", $cek->users_id)->delete();
+
+            $cek->delete();
 
             DB::commit();
 
@@ -119,13 +134,12 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $data["users"] = $this->users->where("status", "1")->get();
-            $data["wilayah"] = $this->wilayah->where("status", "1")->get();
-            $data["edit"] = $this->users_wilayah->where("id", $id)->first();
+            $data["wilayah"] = $this->wilayah->get();
+            $data["edit"] = $this->teknisi_wilayah->where("id", $id)->first();
 
             DB::commit();
 
-            return view("apps.master.admin-wilayah.edit", $data);
+            return view("apps.master.teknisi.edit", $data);
         } catch (\Exception $e) {
 
             DB::rollBack();
@@ -140,10 +154,18 @@ class UsersWilayahController extends Controller
 
             DB::beginTransaction();
 
-            // $this->users_wilayah->where("id", $id)->update([
-            //     "users_id" => $request->users_id,
-            //     "wilayah_id" => $request->wilayah_id
-            // ]);
+            $cek = $this->teknisi_wilayah->where("id", $id)->first();
+
+            $this->users->where("id", $cek["users_id"])->update([
+                "nama" => $request->nama,
+                "username" => $request->username,
+                "nomor_hp" => empty($request->nomor_hp) ? null : $request->nomor_hp,
+                "alamat" => empty($request->alamat) ? null : $request->alamat
+            ]);
+
+            $cek->update([
+                "wilayah_id" => $request->wilayah
+            ]);
 
             DB::commit();
 

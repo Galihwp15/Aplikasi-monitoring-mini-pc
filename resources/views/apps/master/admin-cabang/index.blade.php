@@ -6,7 +6,7 @@
 
 @endpush
 
-@push("judul", "Admin Cabang")
+@push("judul", "Admin Cabang Wilayah")
 
 @push("apps")
 
@@ -36,6 +36,7 @@
                         <th>Username</th>
                         <th class="text-center">Nomor HP</th>
                         <th>Alamat</th>
+                        <th>Wilayah</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -47,12 +48,15 @@
                     @foreach ($admin_cabang as $item)
                     <tr>
                         <td class="text-center">{{ ++$nomer }}.</td>
-                        <td>{{ $item['nama'] }}</td>
-                        <td>{{ $item['username'] }}</td>
-                        <td class="text-center">{{ $item['nomor_hp'] ? $item['nomor_hp'] : '-' }}</td>
-                        <td>{{ $item['alamat'] }}</td>
+                        <td>{{ $item['users']['nama'] }}</td>
+                        <td>{{ $item['users']['username'] }}</td>
+                        <td class="text-center">{{ $item['users']['nomor_hp'] ? $item['users']['nomor_hp'] : '-' }}</td>
+                        <td>{{ $item['users']['alamat'] }}</td>
+                        <td>
+                            {{ $item['wilayah']['golongan'] }} - {{ $item['wilayah']['daerah'] }}
+                        </td>
                         <td class="text-center">
-                            @if ($item['status'] == "1")
+                            @if ($item['users']['status'] == "1")
                             <form action="{{ url('/apps/master/admin-cabang/' . $item['id'] . '/change-status') }}"
                                 method="POST">
                                 @csrf
@@ -62,7 +66,7 @@
                                     <i class="fa fa-times"></i> Non - Aktifkan
                                 </button>
                             </form>
-                            @elseif($item['status'] == "0")
+                            @elseif($item['users']['status'] == "0")
                             <form action="{{ url('/apps/master/admin-cabang/' . $item['id'] . '/change-status') }}"
                                 method="POST">
                                 @csrf
@@ -124,6 +128,17 @@
                         <label for="nomor_hp" class="form-label"> Nomor HP </label>
                         <input type="text" class="form-control" name="nomor_hp" id="nomor_hp"
                             placeholder="Masukkan Nomor Handphone">
+                    </div>
+                    <div class="form-group">
+                        <label for="wilayah" class="form-label"> Wilayah </label>
+                        <select name="wilayah" class="form-control" id="wilayah">
+                            <option value="">- Pilih Wilayah -</option>
+                            @foreach ($wilayah as $item)
+                                <option value="{{ $item['id'] }}">
+                                    {{ $item["golongan"] }} - {{ $item['daerah'] }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="form-group">
                         <label for="alamat" class="form-label"> Alamat </label>

@@ -3,17 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\UsersWilayah;
+use App\Models\Wilayah;
+use Google\Service\AndroidEnterprise\Resource\Users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AdminCabangController extends Controller
 {
-    protected $admin_cabang;
+    protected $users, $wilayah, $users_wilayah;
 
     public function __construct()
     {
-        $this->admin_cabang = new User();
+        $this->users = new User();
+        $this->wilayah = new Wilayah();
+        $this->users_wilayah = new UsersWilayah();
     }
 
     public function index()
@@ -22,7 +27,8 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $data["admin_cabang"] = $this->admin_cabang->where("role", "admincabang")->get();
+            $data["admin_cabang"] = $this->users_wilayah->get();
+            $data["wilayah"] = $this->wilayah->get();
 
             DB::commit();
 
@@ -41,7 +47,7 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $this->admin_cabang->create([
+            $admin_cabang = $this->users->create([
                 "nama" => $request->nama,
                 "username" => $request->username,
                 "password" => bcrypt("admincabang123"),
@@ -49,6 +55,13 @@ class AdminCabangController extends Controller
                 "alamat" => empty($request->alamat) ? null : $request->alamat,
                 "role" => "admincabang",
                 "created_by" => Auth::user()->id
+            ]);
+
+            $this->users_wilayah->create([
+                "users_id" => $admin_cabang["id"],
+                "wilayah_id" => $request->wilayah,
+                "create_by" => Auth::user()->id,
+                "status" => "1"
             ]);
 
             DB::commit();
@@ -68,14 +81,16 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $cek = $this->admin_cabang->where("id", $id)->first();
+            $cek = $this->users_wilayah->where("id", $id)->first();
 
-            if ($cek["status"] == "1") {
-                $cek->update([
+            $cek_users = $this->users->where("id", $cek->users_id)->first();
+
+            if ($cek_users["status"] == "1") {
+                $cek_users->update([
                     "status" => "0"
                 ]);
-            } else if ($cek["status"] == "0") {
-                $cek->update([
+            } else if ($cek_users["status"] == "0") {
+                $cek_users->update([
                     "status" => "1"
                 ]);
             }
@@ -97,7 +112,11 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $this->admin_cabang->where("id", $id)->delete();
+            $cek = $this->users_wilayah->where("id", $id)->first();
+
+            $this->users->where("id", $cek->users_id)->delete();
+
+            $cek->delete();
 
             DB::commit();
 
@@ -116,7 +135,8 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $data["edit"] = $this->admin_cabang->where("id", $id)->first();
+            $data["wilayah"] = $this->wilayah->get();
+            $data["edit"] = $this->users_wilayah->where("id", $id)->first();
 
             DB::commit();
 
@@ -135,11 +155,17 @@ class AdminCabangController extends Controller
 
             DB::beginTransaction();
 
-            $this->admin_cabang->where("id", $id)->update([
+            $cek = $this->users_wilayah->where("id", $id)->first();
+
+            $this->users->where("id", $cek["users_id"])->update([
                 "nama" => $request->nama,
                 "username" => $request->username,
                 "nomor_hp" => empty($request->nomor_hp) ? null : $request->nomor_hp,
                 "alamat" => empty($request->alamat) ? null : $request->alamat
+            ]);
+
+            $cek->update([
+                "wilayah_id" => $request->wilayah
             ]);
 
             DB::commit();

@@ -28,7 +28,11 @@
 
     <div id="wrapper">
 
-        @include("apps.layouts.components.sidebar")
+        @if (Auth::user()->role == "admin")
+            @include("apps.layouts.components.sidebar.sidebar-admin-utama")
+        @elseif(Auth::user()->role == "admincabang")
+            @include("apps.layouts.components.sidebar.sidebar-admin-cabang")
+        @endif
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
