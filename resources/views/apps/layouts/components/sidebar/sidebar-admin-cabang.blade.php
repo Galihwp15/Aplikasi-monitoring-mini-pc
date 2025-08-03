@@ -59,7 +59,7 @@
                 <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Notifikasi</a>
                 <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Kendala Mini PC</a>
                 <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Penanganan</a>
-                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Aktifitas Login</a>
+                <a class="collapse-item" href="{{ url('/apps/master/aktifitas-login') }}">Aktifitas Login</a>
             </div>
         </div>
     </li>

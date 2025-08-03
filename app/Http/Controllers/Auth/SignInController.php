@@ -39,6 +39,7 @@ class SignInController extends Controller
                 $this->aktifitas_akun->create([
                     'users_id' => Auth::id(),
                     'tanggal_waktu' => now(),
+                    "role" => Auth::user()->role
                 ]);
 
                 DB::commit();

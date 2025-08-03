@@ -64,7 +64,50 @@
     </div>
 </form>
 
+@forelse ($riwayat_notifikasi as $item)
 <div class="card shadow mb-3">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12" style="margin-left: 5px">
+                <div class="notification-header">
+                    <strong class="{{ $item['tipe'] == 'kendala' ? 'text-danger' : 'text-success' }}">{{ $item['tipe'] == "kendala" ? 'Notifikasi Permasalahan' : 'Notifikasi Perbaikan' }}</strong>
+                    <span class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : '' }}">
+                        {{ $item['tipe'] == 'kendala' ? 'Kendala' : 'Selesai' }}
+                    </span>
+                </div>
+
+                <div class="meta-line">
+                    <span class="truncate" title="Mini PC Alpha-01">{{ $item['nama_mini_pc'] }}</span>
+                    <span>
+                        {{ \Carbon\Carbon::parse($item['tanggal_notifikasi'])->translatedFormat('d F Y H:i:s') }}
+                    </span>
+                </div>
+
+                <hr>
+
+                <small>
+                    <strong>Catatan:</strong>
+                    <br>
+                    Suhu : {{ $item['suhu'] }} Derajat, Memori : {{ $item['memori'] }}, Hardisk : {{ $item['hardisk'] }}
+                    @if ($item['tipe'] == "selesai")
+                    <hr>
+                    Tanggal Penanganan :
+                    <span class="badge-outline">
+                    {{ \Carbon\Carbon::parse($item['tanggala_penanganan'])->translatedFormat('d F Y H:i:s') }}
+                    </span>
+                    @endif
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+@empty
+<div class="d-flex flex-column align-items-center justify-content-center" style="height: 50vh;">
+    <i class="fas fa-bell-slash" style="font-size: 100px; color: #ccc;"></i>
+    <p class="mt-3 mb-0" style="font-size: 22px;">Tidak Ada Riwayat Notifikasi</p>
+</div>
+@endforelse
+{{-- <div class="card shadow mb-3">
     <div class="card-body">
         <div class="row">
             <div class="col-12" style="margin-left: 5px">
@@ -109,149 +152,7 @@
             </div>
         </div>
     </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-danger">Notifikasi Permasalahan</strong>
-                    <span class="badge-outline kendala">Kendala</span>
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-
-                <hr>
-
-                <small>
-                    <strong>Catatan:</strong>
-                    <br>
-                    Suhu : 50 Derajat, Memori : 100, Hardisk : 10
-                </small>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-success">Notifikasi Perbaikan</strong>
-                    <span class="badge-outline">Selesai</span>
-                    <!-- atau: <span class="badge-outline kendala">Kendala</span> -->
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-danger">Notifikasi Permasalahan</strong>
-                    <span class="badge-outline kendala">Kendala</span>
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-
-                <hr>
-
-                <small>
-                    <strong>Catatan:</strong>
-                    <br>
-                    Suhu : 50 Derajat, Memori : 100, Hardisk : 10
-                </small>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-success">Notifikasi Perbaikan</strong>
-                    <span class="badge-outline">Selesai</span>
-                    <!-- atau: <span class="badge-outline kendala">Kendala</span> -->
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-danger">Notifikasi Permasalahan</strong>
-                    <span class="badge-outline kendala">Kendala</span>
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-
-                <hr>
-
-                <small>
-                    <strong>Catatan:</strong>
-                    <br>
-                    Suhu : 50 Derajat, Memori : 100, Hardisk : 10
-                </small>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card shadow mb-3">
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12" style="margin-left: 5px">
-                <div class="notification-header">
-                    <strong class="text-success">Notifikasi Perbaikan</strong>
-                    <span class="badge-outline">Selesai</span>
-                    <!-- atau: <span class="badge-outline kendala">Kendala</span> -->
-                </div>
-
-                <!-- Baris meta: nama device (kiri) & tanggal (kanan) -->
-                <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">Mini PC Alpha-01</span>
-                    <span>29 September 2002, 19:00:00 WIB</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
+</div> --}}
 
 @endsection
 

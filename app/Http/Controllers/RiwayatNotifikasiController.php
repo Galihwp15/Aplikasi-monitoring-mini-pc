@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Notifikasi;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class RiwayatNotifikasiController extends Controller
+{
+    protected $notifikasi;
+
+    public function __construct()
+    {
+        $this->notifikasi = new Notifikasi();
+    }
+
+    public function index()
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $data["riwayat_notifikasi"] = $this->notifikasi->get();
+
+            DB::commit();
+
+            return view("apps.master.monitoring.riwayat-notifikasi.index", $data);
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return redirect()->to("/apps/master/dashboard")->with("error", $e->getMessage());
+        }
+    }
+}

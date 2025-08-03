@@ -39,7 +39,9 @@
                         <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
                             Data Administrator
                         </div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">$40,000</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ $admin }}
+                        </div>
                     </div>
                     <div class="col-auto">
                         <i class="fas fa-user fa-2x text-gray-300"></i>
@@ -58,7 +60,9 @@
                         <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
                             Data Admin Wilayah
                         </div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">$215,000</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ $admin_wilayah }}
+                        </div>
                     </div>
                     <div class="col-auto">
                         <i class="fas fa-users fa-2x text-gray-300"></i>
@@ -76,7 +80,9 @@
                         <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
                             Data Teknisi
                         </div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">$215,000</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ $teknisi }}
+                        </div>
                     </div>
                     <div class="col-auto">
                         <i class="fas fa-users fa-2x text-gray-300"></i>
@@ -95,7 +101,9 @@
                         <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
                             Data Mini PC
                         </div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            {{ $mini_pc }}
+                        </div>
                     </div>
                     <div class="col-auto">
                         <i class="fas fa-laptop fa-2x text-gray-300"></i>

@@ -14,4 +14,9 @@ class User extends Authenticatable
     use HasUuids;
 
     protected $guarded = [''];
+
+    public function users_wilayah()
+    {
+        return $this->belongsTo(UsersWilayah::class, "id", "users_id");
+    }
 }

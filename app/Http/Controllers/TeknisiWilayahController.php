@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TeknisiWilayah;
 use App\Models\User;
 use App\Models\UsersWilayah;
 use App\Models\Wilayah;
@@ -17,7 +18,7 @@ class TeknisiWilayahController extends Controller
     {
         $this->users = new User();
         $this->wilayah = new Wilayah();
-        $this->teknisi_wilayah = new UsersWilayah();
+        $this->teknisi_wilayah = new TeknisiWilayah();
     }
 
     public function index()

@@ -22,9 +22,13 @@
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
+        @if (Auth::user()->role == "admin")
+        <i class="fa fa-users"></i> Data @stack("judul")
+        @else
         <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#exampleModal">
             <i class="fa fa-plus"></i> Tambah Data
         </button>
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -53,28 +57,43 @@
                         <td>{{ $item['users']['alamat'] }}</td>
                         <td class="text-center">
                             @if ($item['users']['status'] == "1")
-                            <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
-                                method="POST">
-                                @csrf
-                                @method("PUT")
-                                <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
-                                    class="btn btn-danger btn-sm">
-                                    <i class="fa fa-times"></i> Non - Aktifkan
-                                </button>
-                            </form>
+                                @if (Auth::user()->role == "admin")
+                                    <span class="badge bg-danger text-white text-uppercase">
+                                        Non - Aktif
+                                    </span>
+                                @else
+                                <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method("PUT")
+                                    <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
+                                        class="btn btn-danger btn-sm">
+                                        <i class="fa fa-times"></i> Non - Aktifkan
+                                    </button>
+                                </form>
+                                @endif
                             @elseif($item['users']['status'] == "0")
-                            <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
-                                method="POST">
-                                @csrf
-                                @method("PUT")
-                                <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
-                                    class="btn btn-success btn-sm">
-                                    <i class="fa fa-times"></i> Aktifkan
-                                </button>
-                            </form>
+                                @if (Auth::user()->role == "admin")
+                                <span class="badge bg-success text-white text-uppercase">
+                                    Aktif
+                                </span>
+                                @else
+                                <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method("PUT")
+                                    <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
+                                        class="btn btn-success btn-sm">
+                                        <i class="fa fa-times"></i> Aktifkan
+                                    </button>
+                                </form>
+                                @endif
                             @endif
                         </td>
                         <td class="text-center">
+                            @if (Auth::user()->role == "admin")
+                            -
+                            @else
                             <button onclick="editData(`{{ $item['id'] }}`)" type="button" class="btn btn-warning btn-sm"
                                 data-toggle="modal" data-target="#exampleModalEdit">
                                 <i class="fa fa-edit"></i> Edit
@@ -88,6 +107,7 @@
                                     <i class="fa fa-trash"></i> Hapus
                                 </button>
                             </form>
+                            @endif
                         </td>
                     </tr>
                     @endforeach

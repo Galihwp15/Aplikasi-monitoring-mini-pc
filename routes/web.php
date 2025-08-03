@@ -3,12 +3,14 @@
 use App\Events\TestWebSocket;
 use App\Http\Controllers\AdminCabangController;
 use App\Http\Controllers\AdminPusatController;
+use App\Http\Controllers\AktifitasAkunController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataMiniPCController;
 use App\Http\Controllers\PengajuanLupaPasswordController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\ProfilSayaController;
+use App\Http\Controllers\RiwayatNotifikasiController;
 use App\Http\Controllers\TeknisiWilayahController;
 use App\Http\Controllers\UbahPasswordController;
 use App\Http\Controllers\WilayahController;
@@ -108,6 +110,10 @@ Route::prefix("apps")->group(function () {
                 Route::put("/{id}", [PengajuanLupaPasswordController::class, "update"]);
             });
 
+            Route::prefix("aktifitas-login")->group(function() {
+                Route::get("/", [AktifitasAkunController::class, "index"]);
+            });
+
             Route::prefix("monitoring")->group(function () {
                 Route::prefix("mini-pc")->group(function () {
                     Route::get("/{id}", function () {
@@ -116,9 +122,7 @@ Route::prefix("apps")->group(function () {
                 });
 
                 Route::prefix("riwayat-notifikasi")->group(function () {
-                    Route::get("/", function () {
-                        return view("apps.master.monitoring.riwayat-notifikasi.index");
-                    });
+                    Route::get("/",[RiwayatNotifikasiController::class, "index"]);
                 });
             });
         });
