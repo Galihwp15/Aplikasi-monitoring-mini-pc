@@ -53,10 +53,10 @@
 
 <hr>
 
-<form action="" method="POST" class="mb-3">
+<form action="#" method="POST" class="mb-3">
     <div class="form-group">
-        <label for="">Filter Status</label>
-        <select name="" class="form-control" id="">
+        <label for="filter_status">Filter Status</label>
+        <select name="filter_status" class="form-control" id="filter_status">
             <option value="">- Pilih -</option>
             <option value="kendala">Kendala</option>
             <option value="selesai">Selesai</option>
@@ -65,19 +65,20 @@
 </form>
 
 @forelse ($riwayat_notifikasi as $item)
-<div class="card shadow mb-3">
+<div class="card shadow mb-3 notif-item" data-tipe="{{ $item['tipe'] }}">
     <div class="card-body">
         <div class="row">
             <div class="col-12" style="margin-left: 5px">
                 <div class="notification-header">
-                    <strong class="{{ $item['tipe'] == 'kendala' ? 'text-danger' : 'text-success' }}">{{ $item['tipe'] == "kendala" ? 'Notifikasi Permasalahan' : 'Notifikasi Perbaikan' }}</strong>
+                    <strong class="{{ $item['tipe'] == 'kendala' ? 'text-danger' : 'text-success' }}">{{ $item['tipe']
+                        == "kendala" ? 'Notifikasi Permasalahan' : 'Notifikasi Perbaikan' }}</strong>
                     <span class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : '' }}">
                         {{ $item['tipe'] == 'kendala' ? 'Kendala' : 'Selesai' }}
                     </span>
                 </div>
 
                 <div class="meta-line">
-                    <span class="truncate" title="Mini PC Alpha-01">{{ $item['nama_mini_pc'] }}</span>
+                    <span class="truncate" title="Mini PC Alpha-01">{{ $item['mini_pc']['nama_mini_pc'] }}</span>
                     <span>
                         {{ \Carbon\Carbon::parse($item['tanggal_notifikasi'])->translatedFormat('d F Y H:i:s') }}
                     </span>
@@ -93,7 +94,7 @@
                     <hr>
                     Tanggal Penanganan :
                     <span class="badge-outline">
-                    {{ \Carbon\Carbon::parse($item['tanggala_penanganan'])->translatedFormat('d F Y H:i:s') }}
+                        {{ \Carbon\Carbon::parse($item['tanggala_penanganan'])->translatedFormat('d F Y H:i:s') }}
                     </span>
                     @endif
                 </small>
@@ -112,4 +113,23 @@
 
 @section("navigation")
 @include("apps.layouts.components.navigation")
+@endsection
+
+@section("js")
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function(){
+    $("#filter_status").on("change", function(){
+        let selected = $(this).val();
+
+        $(".notif-item").fadeIn();
+
+        if(selected){
+            $(".notif-item").filter(function(){
+                return $(this).data("tipe") !== selected;
+            }).fadeOut();
+        }
+    });
+});
+</script>
 @endsection

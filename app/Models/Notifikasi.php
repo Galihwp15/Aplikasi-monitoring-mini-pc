@@ -18,4 +18,9 @@ class Notifikasi extends Model
     public $primaryKey = "id";
 
     public $timestamps = false;
+
+    public function mini_pc()
+    {
+        return $this->belongsTo(MiniPC::class, "mini_pc_id");
+    }
 }

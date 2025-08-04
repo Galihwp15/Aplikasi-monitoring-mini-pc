@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Notifikasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class RiwayatNotifikasiController extends Controller
@@ -21,11 +22,32 @@ class RiwayatNotifikasiController extends Controller
 
             DB::beginTransaction();
 
-            $data["riwayat_notifikasi"] = $this->notifikasi->get();
+            $data["riwayat_notifikasi"] = $this->notifikasi
+                ->where("wilayah_id", Auth::user()->teknisi_wilayah->wilayah->id)
+                ->get();
 
             DB::commit();
 
             return view("apps.master.monitoring.riwayat-notifikasi.index", $data);
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return redirect()->to("/apps/master/dashboard")->with("error", $e->getMessage());
+        }
+    }
+
+    public function index_data()
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $data["riwayat_notifikasi"] = $this->notifikasi->get();
+
+            DB::commit();
+
+            return view("apps.master.riwayat-notifikasi.index", $data);
         } catch (\Exception $e) {
 
             DB::rollBack();

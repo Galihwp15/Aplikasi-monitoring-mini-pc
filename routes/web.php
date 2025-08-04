@@ -67,6 +67,10 @@ Route::prefix("apps")->group(function () {
                 Route::put("/{id}/change-status", [AdminCabangController::class, "change_status"]);
             });
 
+            Route::prefix("notifikasi")->group(function() {
+                Route::get("/", [RiwayatNotifikasiController::class, "index_data"]);
+            });
+
             Route::prefix("teknisi")->group(function () {
                 Route::get("/", [TeknisiWilayahController::class, "index"]);
                 Route::post("/", [TeknisiWilayahController::class, "store"]);

@@ -7,7 +7,7 @@
         <i class="fa fa-book"></i>
         Pengerjaan
     </a>
-    <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}" class="{{ request()->is('apps/master/riwayat-notifikasi') ? 'active' : '' }}">
+    <a href="{{ url('/apps/master/monitoring/riwayat-notifikasi') }}" class="{{ request()->is('apps/master/monitoring/riwayat-notifikasi') ? 'active' : '' }}">
         <i class="fa fa-bell"></i>
         Riwayat Notifikasi
     </a>
