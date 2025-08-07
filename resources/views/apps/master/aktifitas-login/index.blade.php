@@ -6,7 +6,7 @@
 
 @endpush
 
-@push("judul", "Mini PC")
+@push("judul", "Aktifitas Login")
 
 @push("apps")
 

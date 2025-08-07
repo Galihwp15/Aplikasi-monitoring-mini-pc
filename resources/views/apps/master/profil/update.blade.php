@@ -6,6 +6,10 @@
         <i class="fa fa-edit"></i> Ubah Profil Akun
     </h6>
     <hr>
+    <a href="{{ url('/apps/master/profil') }}" class="btn btn-danger btn-sm" style="width: 100%">
+        <i class="fa fa-sign-out"></i> Kembali
+    </a>
+    <hr>
     <div class="card shadow mb-3">
         <div class="card-body">
             <div class="form-group mb-3">

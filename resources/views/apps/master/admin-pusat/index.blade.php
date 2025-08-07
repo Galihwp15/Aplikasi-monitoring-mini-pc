@@ -50,7 +50,7 @@
                         <td>{{ $item['nama'] }}</td>
                         <td>{{ $item['username'] }}</td>
                         <td class="text-center">{{ $item['nomor_hp'] ? $item['nomor_hp'] : '-' }}</td>
-                        <td>{{ $item['alamat'] }}</td>
+                        <td>{{ $item['alamat'] ? $item['alamat'] : '-' }}</td>
                         <td class="text-center">
                             @if ($item['status'] == "1")
                             <form action="{{ url('/apps/master/admin-pusat/' . $item['id'] . '/change-status') }}"

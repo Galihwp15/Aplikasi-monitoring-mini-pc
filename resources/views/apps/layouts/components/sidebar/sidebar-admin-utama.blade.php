@@ -41,6 +41,9 @@
                 <a class="collapse-item" href="{{ url('/apps/master/mini-pc') }}">
                     Data Mini PC
                 </a>
+                <a class="collapse-item" href="{{ url('/apps/master/wilayah') }}">
+                    Wilayah
+                </a>
                 <a class="collapse-item" href="{{ url('/apps/master/pengajuan-password') }}">
                     Data Pengajuan Password
                 </a>
@@ -48,13 +51,6 @@
         </div>
     </li>
 
-    <li class="nav-item active">
-        <a class="nav-link" href="{{ url('/apps/master/wilayah') }}">
-            <i class="fas fa-fw fa-map-marker"></i>
-            <span>Wilayah</span>
-        </a>
-    </li>
-    <!-- Nav Item - Utilities Collapse Menu -->
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseRiwayat"
             aria-expanded="true" aria-controls="collapseRiwayat">
@@ -64,9 +60,9 @@
         <div id="collapseRiwayat" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" href="{{ url('/apps/master/notifikasi') }}">Notifikasi</a>
-                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Kendala Mini PC</a>
-                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Penanganan</a>
-                <a class="collapse-item" href="{{ url('/apps/master/teknisi') }}">Aktifitas Login</a>
+                <a class="collapse-item" href="#">Kendala Mini PC</a>
+                <a class="collapse-item" href="#">Penanganan</a>
+                <a class="collapse-item" href="{{ url('/apps/master/aktifitas-login') }}">Aktifitas Login</a>
             </div>
         </div>
     </li>
