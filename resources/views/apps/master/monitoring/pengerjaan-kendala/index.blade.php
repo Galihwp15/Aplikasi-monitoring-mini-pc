@@ -83,7 +83,9 @@
                     <strong class="{{ $item['status_penanganan'] == 'pending' ? 'text-warning' : 'text-success' }}">{{ $item['status_penanganan']
                         == "pending" ? 'Sedang Dilakukan Perbaikan' : 'Sudah Selesai Ditangani' }}</strong>
                     <span class="badge-outline {{ $item['status_penanganan'] == 'pending' ? 'pending' : '' }}">
-                        {{ $item['status_penanganan'] == 'pending' ? 'Pending' : 'Solved' }}
+                        <i>
+                            {{ $item['status_penanganan'] == 'pending' ? 'Pending' : 'Solved' }}
+                        </i>
                     </span>
                 </div>
 
