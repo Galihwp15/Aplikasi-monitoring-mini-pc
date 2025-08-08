@@ -18,6 +18,12 @@
         color: #dc3545;
     }
 
+    .badge-outline.pending {
+        border-color: orange;
+        /* merah */
+        color: orange;
+    }
+
     .notification-header {
         display: flex;
         justify-content: space-between;
@@ -53,6 +59,12 @@
 
 <hr>
 
+@if (session("error"))
+<div class="alert alert-danger">
+    <strong>Gagal,</strong> {{ session('error') }}
+</div>
+@endif
+
 <form action="#" method="POST" class="mb-3">
     <div class="form-group">
         <label for="filter_status">Filter Status</label>
@@ -60,6 +72,7 @@
             <option value="">- Pilih -</option>
             <option value="kendala">Kendala</option>
             <option value="selesai">Selesai</option>
+            <option value="sedang ditangani">Sedang Ditangani</option>
         </select>
     </div>
 </form>
@@ -70,10 +83,15 @@
         <div class="row">
             <div class="col-12" style="margin-left: 5px">
                 <div class="notification-header">
-                    <strong class="{{ $item['tipe'] == 'kendala' ? 'text-danger' : 'text-success' }}">{{ $item['tipe']
-                        == "kendala" ? 'Notifikasi Permasalahan' : 'Notifikasi Perbaikan' }}</strong>
-                    <span class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : '' }}">
-                        {{ $item['tipe'] == 'kendala' ? 'Kendala' : 'Selesai' }}
+                    <strong class="{{ $item['tipe'] == 'kendala'
+                        ? 'text-danger'
+                        : ($item['tipe'] == 'sedang ditangani'
+                            ? 'text-warning'
+                            : 'text-success') }}">
+                        {{ $item['tipe']
+                        == "kendala" ? 'Notifikasi Permasalahan' : ($item['tipe'] == 'selesai' ? 'Notifikasi Selesai' : 'Notifikasi Perbaikan') }}</strong>
+                    <span class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : ($item['tipe'] == 'selesai' ? '' : 'pending') }}">
+                        {{ $item['tipe'] == 'kendala' ? 'Kendala' : ($item['tipe'] == "selesai" ? 'Selesai' : 'Sedang Ditangani') }}
                     </span>
                 </div>
 
@@ -96,6 +114,21 @@
                     <span class="badge-outline">
                         {{ \Carbon\Carbon::parse($item['tanggala_penanganan'])->translatedFormat('d F Y H:i:s') }}
                     </span>
+                    @elseif($item['tipe'] == "kendala")
+                    <hr>
+                    <a onclick="return confirm('Apakah Anda Ingin Menangani Kendala Ini?')"
+                        href="{{ url('/apps/master/monitoring/riwayat-notifikasi/' . $item['id'] . '/tangani') }}"
+                        class="btn btn-outline-danger border-danger btn-sm" style="width: 100%">
+                        <i class="fa fa-edit"></i> Tangani Kendala
+                    </a>
+                    @else
+                    <hr>
+                    <button class="btn btn-outline-warning btn-sm" style="width: 100%">
+                        Ditangani Oleh :
+                        <strong>
+                        {{ $item["petugas"]["nama"] }}
+                        </strong>
+                    </button>
                     @endif
                 </small>
             </div>

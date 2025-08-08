@@ -15,13 +15,14 @@ return new class extends Migration
             $table->uuid("id", 50)->primary();
             $table->string("nama_mini_pc");
             $table->string("wilayah_id", 50);
-            $table->enum("tipe", ["kendala", "selesai"]);
+            $table->enum("tipe", ["kendala", "selesai", "sedang ditangani"]);
             $table->string("suhu", 50);
             $table->string("memori", 50);
             $table->string("hardisk", 50);
             $table->string("petugas_id", 50)->nullable();
             $table->dateTime("tanggal_notifikasi");
             $table->dateTime("tanggal_penanganan")->nullable();
+            $table->dateTime("tanggal_solved")->nullable();
         });
     }
 
