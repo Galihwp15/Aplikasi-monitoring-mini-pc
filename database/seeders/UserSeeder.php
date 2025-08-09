@@ -24,21 +24,5 @@ class UserSeeder extends Seeder
             "role" => "admin",
             "status" => "1"
         ]);
-
-        $this->users->create([
-            "nama" => "Administrator",
-            "username" => "teknisi",
-            "password" => bcrypt("password"),
-            "role" => "teknisi",
-            "status" => "1"
-        ]);
-
-        $this->users->create([
-            "nama" => "Administrator",
-            "username" => "admincabang",
-            "password" => bcrypt("password"),
-            "role" => "admincabang",
-            "status" => "1"
-        ]);
     }
 }
