@@ -25,8 +25,12 @@ class PenangananKendala extends Model
     }
 
     public function notifikasi()
-
     {
         return $this->belongsTo(Notifikasi::class, "notifikasi_id");
+    }
+
+    public function teknisi()
+    {
+        return $this->belongsTo(User::class, "teknisi_id");
     }
 }

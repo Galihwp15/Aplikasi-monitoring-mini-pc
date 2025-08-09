@@ -43,7 +43,12 @@ class RiwayatNotifikasiController extends Controller
 
             DB::beginTransaction();
 
-            $data["riwayat_notifikasi"] = $this->notifikasi->where("wilayah_id", Auth::user()->teknisi_wilayah->wilayah->id)->get();
+            if (Auth::user()->role == "admin") {
+                $data["riwayat_notifikasi"] = $this->notifikasi->get();
+            } else {
+                $data["riwayat_notifikasi"] = $this->notifikasi
+                    ->where("wilayah_id", Auth::user()->users_wilayah->wilayah->id)->get();
+            }
 
             DB::commit();
 

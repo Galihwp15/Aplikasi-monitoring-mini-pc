@@ -40,6 +40,7 @@
                         <th>Username</th>
                         <th class="text-center">Nomor HP</th>
                         <th>Alamat</th>
+                        <th>Wilayah</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -55,6 +56,7 @@
                         <td>{{ $item['users']['username'] }}</td>
                         <td class="text-center">{{ $item['users']['nomor_hp'] ? $item['users']['nomor_hp'] : '-' }}</td>
                         <td>{{ $item['users']['alamat'] }}</td>
+                        <td>{{ $item['wilayah']['golongan'] }} - {{ $item['wilayah']['daerah'] }}</td>
                         <td class="text-center">
                             @if ($item['users']['status'] == "1")
                                 @if (Auth::user()->role == "admin")
@@ -117,7 +119,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+@if (Auth::user()->role == "admincabang")
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -130,6 +133,7 @@
             </div>
             <form action="{{ url('/apps/master/teknisi') }}" method="POST">
                 @csrf
+
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="nama" class="form-label"> Nama </label>
@@ -147,20 +151,14 @@
                     </div>
                     <div class="form-group">
                         <label for="wilayah" class="form-label"> Wilayah </label>
-                        <select name="wilayah" class="form-control" id="wilayah">
-                            <option value="">- Pilih Wilayah -</option>
-                            @foreach ($wilayah as $item)
-                                <option value="{{ $item['id'] }}">
-                                    {{ $item["golongan"] }} - {{ $item['daerah'] }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <input disabled type="text" class="form-control" id="wilayah" value="{{ Auth::user()->users_wilayah->wilayah->golongan }} - {{ Auth::user()->users_wilayah->wilayah->daerah }}">
                     </div>
                     <div class="form-group">
                         <label for="alamat" class="form-label"> Alamat </label>
                         <textarea name="alamat" class="form-control" id="alamat" rows="5"
                             placeholder="Masukkan Alamat"></textarea>
                     </div>
+                    <input type="hidden" class="form-control" id="wilayah_id" name="wilayah_id" value="{{ Auth::user()->users_wilayah->wilayah->id }}">
                 </div>
                 <div class="modal-footer">
                     <button type="reset" class="btn btn-danger btn-sm">
@@ -174,6 +172,7 @@
         </div>
     </div>
 </div>
+@endif
 
 <div class="modal fade" id="exampleModalEdit" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">

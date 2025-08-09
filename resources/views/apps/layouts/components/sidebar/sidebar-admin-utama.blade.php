@@ -60,8 +60,8 @@
         <div id="collapseRiwayat" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" href="{{ url('/apps/master/notifikasi') }}">Notifikasi</a>
-                <a class="collapse-item" href="#">Kendala Mini PC</a>
-                <a class="collapse-item" href="#">Penanganan</a>
+                <a class="collapse-item" href="{{ url('/apps/master/kendala-mini-pc') }}">Kendala Mini PC</a>
+                <a class="collapse-item" href="{{ url('/apps/master/pengerjaan-mini-pc') }}">Penanganan</a>
                 <a class="collapse-item" href="{{ url('/apps/master/aktifitas-login') }}">Aktifitas Login</a>
             </div>
         </div>

@@ -7,6 +7,7 @@ use App\Http\Controllers\AktifitasAkunController;
 use App\Http\Controllers\Auth\SignInController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataMiniPCController;
+use App\Http\Controllers\KendalaMiniPCController;
 use App\Http\Controllers\PenangananMiniPCController;
 use App\Http\Controllers\PengajuanLupaPasswordController;
 use App\Http\Controllers\ProfilController;
@@ -70,6 +71,14 @@ Route::prefix("apps")->group(function () {
 
             Route::prefix("notifikasi")->group(function() {
                 Route::get("/", [RiwayatNotifikasiController::class, "index_data"]);
+            });
+
+            Route::prefix("pengerjaan-mini-pc")->group(function() {
+                Route::get("/", [PenangananMiniPCController::class, "index_data"]);
+            });
+
+            Route::prefix("kendala-mini-pc")->group(function() {
+                Route::get("/", [KendalaMiniPCController::class, "index"]);
             });
 
             Route::prefix("teknisi")->group(function () {

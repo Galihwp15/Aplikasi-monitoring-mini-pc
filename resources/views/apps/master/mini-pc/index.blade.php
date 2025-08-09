@@ -22,9 +22,13 @@
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
+        @if (Auth::user()->role == "admincabang")
         <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#exampleModal">
             <i class="fa fa-plus"></i> Tambah Data
         </button>
+        @elseif(Auth::user()->role == "admin")
+        <i class="fa fa-book"></i> Data @stack("judul")
+        @endif
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -34,6 +38,8 @@
                         <th class="text-center">No</th>
                         <th>Nama Mini PC</th>
                         <th>Wilayah</th>
+                        <th class="text-center">Tanggal Pembelian</th>
+                        <th>Spesifikasi</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -48,29 +54,48 @@
                         <td>{{ $item['nama_mini_pc'] }}</td>
                         <td>{{ $item['wilayah']['daerah'] }} - {{ $item['wilayah']['golongan'] }}</td>
                         <td class="text-center">
-                            @if ($item['status'] == "1")
-                            <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
-                                method="POST">
-                                @csrf
-                                @method("PUT")
-                                <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
-                                    class="btn btn-danger btn-sm">
-                                    <i class="fa fa-times"></i> Non - Aktifkan
-                                </button>
-                            </form>
-                            @elseif($item['status'] == "0")
-                            <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
-                                method="POST">
-                                @csrf
-                                @method("PUT")
-                                <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
-                                    class="btn btn-success btn-sm">
-                                    <i class="fa fa-check"></i> Aktifkan
-                                </button>
-                            </form>
+                            {{ \Carbon\Carbon::parse($item['tanggal_pembelian'])->translatedFormat('d F Y H:i:s') }}
+                        </td>
+                        <td>{{ $item['spesifikasi'] }}</td>
+                        <td class="text-center">
+                            @if (Auth::user()->role == "admincabang")
+                                @if ($item['status'] == "1")
+                                <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method("PUT")
+                                    <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
+                                        class="btn btn-danger btn-sm">
+                                        <i class="fa fa-times"></i> Non - Aktifkan
+                                    </button>
+                                </form>
+                                @elseif($item['status'] == "0")
+                                <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
+                                    method="POST">
+                                    @csrf
+                                    @method("PUT")
+                                    <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
+                                        class="btn btn-success btn-sm">
+                                        <i class="fa fa-check"></i> Aktifkan
+                                    </button>
+                                </form>
+                                @endif
+                            @elseif(Auth::user()->role == "admin")
+                                @if ($item['status'] == "1")
+                                <span class="badge bg-success text-white text-uppercase">
+                                    Aktif
+                                </span>
+                                @elseif($item['status'] == "0")
+                                <span class="badge bg-danger text-white text-uppercase">
+                                    Tidak Aktif
+                                </span>
+                                @endif
                             @endif
                         </td>
                         <td class="text-center">
+                            @if (Auth::user()->role == "admin")
+                            -
+                            @elseif(Auth::user()->role == "admincabang")
                             <button onclick="editData(`{{ $item['id'] }}`)" type="button" class="btn btn-warning btn-sm"
                                 data-toggle="modal" data-target="#exampleModalEdit">
                                 <i class="fa fa-edit"></i> Edit
@@ -84,6 +109,7 @@
                                     <i class="fa fa-trash"></i> Hapus
                                 </button>
                             </form>
+                            @endif
                         </td>
                     </tr>
                     @endforeach

@@ -39,6 +39,25 @@ class PenangananMiniPCController extends Controller
         }
     }
 
+    public function index_data()
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $data["pengerjaan"] = $this->penanganan->get();
+
+            DB::commit();
+
+            return view("apps.master.pengerjaan-mini-pc.index", $data);
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return redirect()->to("/apps/master/dashboard")->with("error", $e->getMessage());
+        }
+    }
+
     public function ambil_penanganan($id)
     {
         try {

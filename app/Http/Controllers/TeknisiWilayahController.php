@@ -17,7 +17,6 @@ class TeknisiWilayahController extends Controller
     public function __construct()
     {
         $this->users = new User();
-        $this->wilayah = new Wilayah();
         $this->teknisi_wilayah = new TeknisiWilayah();
     }
 
@@ -27,8 +26,14 @@ class TeknisiWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $data["teknisi_wilayah"] = $this->teknisi_wilayah->get();
-            $data["wilayah"] = $this->wilayah->get();
+            if (Auth::user()->role == "admin") {
+                $data["teknisi_wilayah"] = $this->teknisi_wilayah
+                    ->get();
+            } else if (Auth::user()->role == "admincabang") {
+                $data["teknisi_wilayah"] = $this->teknisi_wilayah
+                    ->where("wilayah_id", Auth::user()->users_wilayah->wilayah->id)
+                    ->get();
+            }
 
             DB::commit();
 
@@ -59,7 +64,7 @@ class TeknisiWilayahController extends Controller
 
             $this->teknisi_wilayah->create([
                 "users_id" => $teknisi_wilayah["id"],
-                "wilayah_id" => $request->wilayah,
+                "wilayah_id" => $request->wilayah_id,
                 "create_by" => Auth::user()->id,
                 "status" => "1"
             ]);
@@ -135,7 +140,6 @@ class TeknisiWilayahController extends Controller
 
             DB::beginTransaction();
 
-            $data["wilayah"] = $this->wilayah->get();
             $data["edit"] = $this->teknisi_wilayah->where("id", $id)->first();
 
             DB::commit();
@@ -165,7 +169,7 @@ class TeknisiWilayahController extends Controller
             ]);
 
             $cek->update([
-                "wilayah_id" => $request->wilayah
+                "wilayah_id" => $request->wilayah_id
             ]);
 
             DB::commit();

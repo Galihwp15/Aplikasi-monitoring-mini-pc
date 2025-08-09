@@ -6,7 +6,7 @@
 
 @endpush
 
-@push("judul", "Admin Cabang Wilayah")
+@push("judul", "Admin Wilayah")
 
 @push("apps")
 

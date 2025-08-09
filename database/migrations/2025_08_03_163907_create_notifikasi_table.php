@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('notifikasi', function (Blueprint $table) {
             $table->uuid("id", 50)->primary();
-            $table->string("nama_mini_pc");
+            $table->string("mini_pc_id");
             $table->string("wilayah_id", 50);
             $table->enum("tipe", ["kendala", "selesai", "sedang ditangani"]);
             $table->string("suhu", 50);
