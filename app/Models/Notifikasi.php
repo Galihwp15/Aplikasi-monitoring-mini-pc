@@ -23,4 +23,9 @@ class Notifikasi extends Model
     {
         return $this->belongsTo(MiniPC::class, "mini_pc_id");
     }
+
+    public function petugas()
+    {
+        return $this->belongsTo(User::class, "petugas_id");
+    }
 }

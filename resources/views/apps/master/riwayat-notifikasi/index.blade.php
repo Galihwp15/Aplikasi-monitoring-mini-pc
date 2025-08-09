@@ -36,6 +36,10 @@
                         <th class="text-center">Memori</th>
                         <th class="text-center">Hardisk</th>
                         <th class="text-center">Status</th>
+                        <th class="text-center">Dibuat Tanggal</th>
+                        <th>Petugas Penanganan</th>
+                        <th class="text-center">Tanggal Penanganan</th>
+                        <th class="text-center">Tanggal Solved</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,10 +59,34 @@
                                 <span class="badge bg-danger text-white">
                                     Kendala
                                 </span>
+                            @elseif($item['tipe'] == "sedang ditangani")
+                                <span class="badge bg-warning text-white">
+                                    Sedang Ditangani
+                                </span>
                             @elseif($item['tipe'] == "selesai")
                                 <span class="badge bg-success text-white">
                                     Selesai
                                 </span>
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            {{ \Carbon\Carbon::parse($item['tanggal_notifikasi'])->translatedFormat('d F Y H:i:s') }}
+                        </td>
+                        <td>
+                            {{ empty($item['petugas']) ? '-' : $item['petugas']['nama'] }}
+                        </td>
+                        <td class="text-center">
+                            @if (empty($item['tanggal_penanganan']))
+                            -
+                            @else
+                            {{ \Carbon\Carbon::parse($item['tanggal_penanganan'])->translatedFormat('d F Y H:i:s') }}
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            @if (empty($item['tanggal_solved']))
+                                -
+                            @else
+                            {{ \Carbon\Carbon::parse($item['tanggal_solved'])->translatedFormat('d F Y H:i:s') }}
                             @endif
                         </td>
                     </tr>

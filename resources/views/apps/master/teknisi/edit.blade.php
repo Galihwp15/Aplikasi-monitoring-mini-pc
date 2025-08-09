@@ -17,19 +17,13 @@
         </div>
         <div class="form-group">
             <label for="wilayah" class="form-label"> Wilayah </label>
-            <select name="wilayah" class="form-control" id="wilayah">
-                <option value="">- Pilih Wilayah -</option>
-                @foreach ($wilayah as $item)
-                <option value="{{ $item['id'] }}" {{ $edit['wilayah_id'] == $item['id'] ? 'selected' : '' }} >
-                    {{ $item["golongan"] }} - {{ $item['daerah'] }}
-                </option>
-                @endforeach
-            </select>
+            <input disabled type="text" class="form-control" id="wilayah" value="{{ Auth::user()->users_wilayah->wilayah->golongan }} - {{ Auth::user()->users_wilayah->wilayah->daerah }}">
         </div>
         <div class="form-group">
             <label for="alamat" class="form-label"> Alamat </label>
             <textarea name="alamat" class="form-control" id="alamat" rows="5" placeholder="Masukkan Alamat">{{ $edit['users']['alamat'] }}</textarea>
         </div>
+        <input type="hidden" class="form-control" id="wilayah_id" name="wilayah_id" value="{{ Auth::user()->users_wilayah->wilayah->id }}">
     </div>
     <div class="modal-footer">
         <button type="reset" class="btn btn-danger btn-sm">

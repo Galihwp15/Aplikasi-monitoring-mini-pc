@@ -3,7 +3,7 @@
         <i class="fa fa-dashboard"></i>
         Beranda
     </a>
-    <a href="#">
+    <a href="{{ url('/apps/master/monitoring/pengerjaan-kendala') }}" class="{{ request()->is('apps/master/monitoring/pengerjaan-kendala') ? 'active' : '' }}">
         <i class="fa fa-book"></i>
         Pengerjaan
     </a>
