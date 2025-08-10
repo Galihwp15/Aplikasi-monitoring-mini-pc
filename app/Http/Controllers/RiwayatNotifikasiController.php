@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\NotifikasiExport;
 use App\Models\Notifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class RiwayatNotifikasiController extends Controller
 {
@@ -59,5 +61,10 @@ class RiwayatNotifikasiController extends Controller
 
             return redirect()->to("/apps/master/dashboard")->with("error", $e->getMessage());
         }
+    }
+
+    public function export()
+    {
+        return Excel::download(new NotifikasiExport, "Data_Riwayat_Notifikasi.xlsx");
     }
 }

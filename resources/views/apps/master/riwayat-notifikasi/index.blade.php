@@ -23,6 +23,9 @@
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <i class="fa fa-bell"></i> Data @stack("judul")
+        <a href="{{ url('/apps/master/notifikasi/export') }}" class="btn btn-outline-success btn-sm">
+            <i class="fa fa-download"></i> Export Data
+        </a>
     </div>
     <div class="card-body">
         <div class="table-responsive">

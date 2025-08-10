@@ -16,7 +16,15 @@ use App\Http\Controllers\RiwayatNotifikasiController;
 use App\Http\Controllers\TeknisiWilayahController;
 use App\Http\Controllers\UbahPasswordController;
 use App\Http\Controllers\WilayahController;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/hay', function (Request $request) {
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Hello from Laravel API!'
+    ]);
+});
 
 Route::post('/save-token', [DashboardController::class, 'saveToken']);
 Route::post('/send-notification', [DashboardController::class, 'sendNotification']);
@@ -71,6 +79,7 @@ Route::prefix("apps")->group(function () {
 
             Route::prefix("notifikasi")->group(function() {
                 Route::get("/", [RiwayatNotifikasiController::class, "index_data"]);
+                Route::get("/export", [RiwayatNotifikasiController::class, "export"]);
             });
 
             Route::prefix("pengerjaan-mini-pc")->group(function() {
