@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string("users_id", 50);
             $table->string("wilayah_id", 50);
             $table->string("create_by", 50);
-            $table->enum("status", ["1", "0"]);
-            $table->timestamps();
+            $table->enum("approved", ["1", "0"])->default("0");
+            $table->dateTime("tanggal_approved")->nullable();
         });
     }
 

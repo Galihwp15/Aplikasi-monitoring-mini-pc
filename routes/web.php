@@ -94,6 +94,8 @@ Route::prefix("apps")->group(function () {
                 Route::get("/", [TeknisiWilayahController::class, "index"]);
                 Route::post("/", [TeknisiWilayahController::class, "store"]);
                 Route::get("/{id}/edit", [TeknisiWilayahController::class, "edit"]);
+                Route::get("/{id}/persetujuan", [TeknisiWilayahController::class, "persetujuan"]);
+                Route::put("/{id}/approved-data", [TeknisiWilayahController::class, "approved_data"]);
                 Route::put("/{id}", [TeknisiWilayahController::class, "update"]);
                 Route::delete("/{id}", [TeknisiWilayahController::class, "delete"]);
                 Route::put("/{id}/change-status", [TeknisiWilayahController::class, "change_status"]);

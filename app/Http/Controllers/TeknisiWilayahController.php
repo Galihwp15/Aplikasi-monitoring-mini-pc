@@ -66,7 +66,7 @@ class TeknisiWilayahController extends Controller
                 "users_id" => $teknisi_wilayah["id"],
                 "wilayah_id" => $request->wilayah_id,
                 "create_by" => Auth::user()->id,
-                "status" => "1"
+                "status" => "0"
             ]);
 
             DB::commit();
@@ -108,6 +108,29 @@ class TeknisiWilayahController extends Controller
             DB::rollBack();
 
             return back()->with("error", $e->getMessage());
+        }
+    }
+
+    public function persetujuan($id)
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $data["detail"] = $this->teknisi_wilayah->where("id",$id)->first();
+
+            DB::commit();
+
+            return view("apps.master.teknisi.persetujuan-data", $data);
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return response()->json([
+                "status" => false,
+                "message" => $e->getMessage()
+            ]);
         }
     }
 
@@ -175,6 +198,35 @@ class TeknisiWilayahController extends Controller
             DB::commit();
 
             return back()->with("success", "Data Berhasil di Simpan");
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return back()->with("error", $e->getMessage());
+        }
+    }
+
+    public function approved_data($id)
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $cek = $this->teknisi_wilayah->where("id", $id)->first();
+
+            $this->users->where("id", $cek["users_id"])->update([
+                "status" => 1
+            ]);
+
+            $cek->update([
+                "approved" => "1",
+                "tanggal_approved" => date("Y-m-d H:i:s")
+            ]);
+
+            DB::commit();
+
+            return back()->with("success", "Akun Berhasil di Setujui");
 
         } catch (\Exception $e) {
 
