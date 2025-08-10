@@ -39,7 +39,6 @@
                         <th>Nama</th>
                         <th>Username</th>
                         <th class="text-center">Nomor HP</th>
-                        <th>Alamat</th>
                         <th>Wilayah</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Approved</th>
@@ -56,7 +55,6 @@
                         <td>{{ $item['users']['nama'] }}</td>
                         <td>{{ $item['users']['username'] }}</td>
                         <td class="text-center">{{ $item['users']['nomor_hp'] ? $item['users']['nomor_hp'] : '-' }}</td>
-                        <td>{{ $item['users']['alamat'] }}</td>
                         <td>{{ $item['wilayah']['golongan'] }} - {{ $item['wilayah']['daerah'] }}</td>
                         <td class="text-center">
                             @if ($item['approved'] == "0")
@@ -117,6 +115,10 @@
                                 <i class="fa fa-{{ $item['approved'] == "1" ? 'search' : 'check' }}"></i> {{ $item['approved'] == "1" ? 'Detail' : "Persetujuan" }}
                             </button>
                             @else
+                            <button onclick="persetujuanData(`{{ $item['id'] }}`)" type="button" class="btn btn-info btn-sm"
+                                data-toggle="modal" data-target="#exampleModalPersetujuan">
+                                <i class="fa fa-search }}"></i> Detail
+                            </button>
                             <button onclick="editData(`{{ $item['id'] }}`)" type="button" class="btn btn-warning btn-sm"
                                 data-toggle="modal" data-target="#exampleModalEdit">
                                 <i class="fa fa-edit"></i> Edit

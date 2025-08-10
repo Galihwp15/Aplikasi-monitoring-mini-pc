@@ -64,7 +64,7 @@
             </tbody>
         </table>
     </div>
-    @if ($detail['approved'] == "0")
+    @if ($detail['approved'] == "0" && Auth::user()->role == "admin")
     <div class="modal-footer">
         <button onclick="return confirm('Apakah Data Ini Ingin Disetujui?')" type="submit" class="btn btn-success btn-sm">
             <i class="fa fa-check"></i> Setujui

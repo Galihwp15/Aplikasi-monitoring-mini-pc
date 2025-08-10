@@ -92,7 +92,6 @@ class DashboardController extends Controller
                     ->get();
 
                 $data["teknisi"] = $this->teknisi_wilayah
-                    ->where("status", "1")
                     ->where("wilayah_id", Auth::user()->users_wilayah->wilayah_id)
                     ->count();
 
