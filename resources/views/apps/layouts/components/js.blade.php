@@ -5,7 +5,3 @@
 <script src="{{ url('vendor/chart.js/Chart.min.js') }}"></script>
 <script src="{{ url('js/demo/chart-area-demo.js') }}"></script>
 <script src="{{ url('js/demo/chart-pie-demo.js') }}"></script>
-
-@if(Auth::check() && empty(Auth::user()->device_token))
-    @include("apps.layouts.components.token")
-@endif

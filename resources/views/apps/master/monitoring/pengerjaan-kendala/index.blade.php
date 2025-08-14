@@ -63,6 +63,21 @@
     </div>
 @endif
 
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a style="text-decoration: none" href="{{ url('/apps/master/dashboard') }}">
+                Beranda
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Pengerjaan Penanganan
+        </li>
+    </ol>
+</nav>
+
+<hr>
+
 <form action="#" method="POST" class="mb-3">
     <div class="form-group">
         <label for="filter_status">Filter Status</label>

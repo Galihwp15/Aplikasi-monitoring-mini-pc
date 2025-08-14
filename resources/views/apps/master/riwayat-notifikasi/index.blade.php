@@ -50,26 +50,27 @@
                     $nomer = 0
                     @endphp
                     @foreach ($riwayat_notifikasi as $item)
-                    <tr>
+                    <tr data-id="{{ $item->id }}">
                         <td class="text-center">{{ ++$nomer }}.</td>
                         <td>{{ $item['mini_pc']['nama_mini_pc'] }}</td>
-                        <td>{{ $item['mini_pc']['wilayah']['daerah'] }} - {{ $item['mini_pc']['wilayah']['golongan'] }}</td>
+                        <td>{{ $item['mini_pc']['wilayah']['daerah'] }} - {{ $item['mini_pc']['wilayah']['golongan'] }}
+                        </td>
                         <td class="text-center">{{ $item['suhu'] }}</td>
                         <td class="text-center">{{ $item['memori'] }}</td>
                         <td class="text-center">{{ $item['hardisk'] }}</td>
                         <td class="text-center">
                             @if ($item['tipe'] == "kendala")
-                                <span class="badge bg-danger text-white">
-                                    Kendala
-                                </span>
+                            <span class="badge bg-danger text-white">
+                                Kendala
+                            </span>
                             @elseif($item['tipe'] == "sedang ditangani")
-                                <span class="badge bg-warning text-white">
-                                    Sedang Ditangani
-                                </span>
+                            <span class="badge bg-warning text-white">
+                                Sedang Ditangani
+                            </span>
                             @elseif($item['tipe'] == "selesai")
-                                <span class="badge bg-success text-white">
-                                    Selesai
-                                </span>
+                            <span class="badge bg-success text-white">
+                                Selesai
+                            </span>
                             @endif
                         </td>
                         <td class="text-center">
@@ -87,7 +88,7 @@
                         </td>
                         <td class="text-center">
                             @if (empty($item['tanggal_solved']))
-                                -
+                            -
                             @else
                             {{ \Carbon\Carbon::parse($item['tanggal_solved'])->translatedFormat('d F Y H:i:s') }}
                             @endif
@@ -107,5 +108,29 @@
 <script src="{{ url('') }}/vendor/datatables/jquery.dataTables.min.js"></script>
 <script src="{{ url('') }}/vendor/datatables/dataTables.bootstrap4.min.js"></script>
 <script src="{{ url('') }}/js/demo/datatables-demo.js"></script>
+<script>
+    channel.bind('notifikasi-event', function(data) {
+    fetch(`/apps/master/notifikasi/${data.id}/row`)
+        .then(res => res.json())
+        .then(res => {
+            alert("Ada Pesan Notifikasi Baru");
 
+            const tbody = document.querySelector('#dataTable tbody');
+            const existingRow = tbody.querySelector(`tr[data-id="${data.id}"]`);
+
+            if (existingRow) {
+                existingRow.outerHTML = res.html;
+            } else {
+                tbody.insertAdjacentHTML('afterbegin', res.html);
+            }
+
+            document.querySelectorAll('#dataTable tbody tr').forEach((tr, index) => {
+                if (tr.cells.length > 0) {
+                    tr.cells[0].innerText = (index + 1) + '.';
+                }
+            });
+        });
+});
+
+</script>
 @endpush

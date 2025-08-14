@@ -75,6 +75,19 @@
         }
     </style>
 
+    <script src="https://js.pusher.com/7.2/pusher.min.js"></script>
+
+    <script>
+        Pusher.logToConsole = true;
+
+        var pusher = new Pusher("{{ config('broadcasting.connections.pusher.key') }}", {
+            cluster: "{{ config('broadcasting.connections.pusher.options.cluster') }}",
+            forceTLS: true
+        });
+
+        var channel = pusher.subscribe('notifikasi-channel');
+    </script>
+
     @yield("css")
 </head>
 

@@ -39,6 +39,27 @@ class RiwayatNotifikasiController extends Controller
         }
     }
 
+    public function new_table($id)
+    {
+        $item = $this->notifikasi::findOrFail($id);
+        $html = view('apps.master.riwayat-notifikasi.new-table', [
+            'item' => $item,
+            'nomer' => 1
+        ])->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+    public function new_table_detail($id)
+    {
+        $item = $this->notifikasi::findOrFail($id);
+        $html = view('apps.master.monitoring.mini-pc.row-data', [
+            'item' => $item
+        ])->render();
+
+        return response()->json(['html' => $html]);
+    }
+
     public function index_data()
     {
         try {

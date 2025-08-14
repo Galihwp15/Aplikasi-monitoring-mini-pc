@@ -59,6 +59,7 @@ class TeknisiWilayahController extends Controller
                 "nomor_hp" => empty($request->nomor_hp) ? null : $request->nomor_hp,
                 "alamat" => empty($request->alamat) ? null : $request->alamat,
                 "role" => "teknisi",
+                "status" => "0",
                 "created_by" => Auth::user()->id
             ]);
 

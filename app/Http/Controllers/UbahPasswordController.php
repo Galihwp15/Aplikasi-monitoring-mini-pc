@@ -39,6 +39,10 @@ class UbahPasswordController extends Controller
 
             DB::beginTransaction();
 
+            if ($request->confirm_password != $request->password_baru) {
+                return back()->with("error", "Konfirmasi Password Tidak Sesuai");
+            }
+
             $this->users->where("id", Auth::user()->id)->update([
                 "password" => bcrypt($request->password)
             ]);

@@ -20,14 +20,6 @@
 </div>
 @endif
 
-{{-- <form method="POST" action="{{ secure_asset('/send-notification') }}">
-    @csrf
-    <input type="hidden" name="title" value="ACC Berhasil">
-    <input type="hidden" name="body" value="Permintaanmu telah di ACC!">
-    <button type="submit" class="btn btn-success">ACC Sekarang</button>
-</form> --}}
-
-
 <!-- Content Row -->
 <div class="row">
     <!-- Earnings (Monthly) Card Example -->
@@ -81,7 +73,7 @@
                             Data Notifikasi
                         </div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800">
-                            100
+                            {{ $notifikasi }}
                         </div>
                     </div>
                     <div class="col-auto">

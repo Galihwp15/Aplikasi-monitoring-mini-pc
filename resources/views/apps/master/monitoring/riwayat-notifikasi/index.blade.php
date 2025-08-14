@@ -54,7 +54,7 @@
 @section("pwa_content")
 
 <h6>
-    <i class="fa fa-book"></i> Riwayat Notifikasi
+    <i class="fa fa-book"></i> Data Riwayat Notifikasi
 </h6>
 
 <hr>
@@ -64,6 +64,21 @@
     <strong>Gagal,</strong> {{ session('error') }}
 </div>
 @endif
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a style="text-decoration: none" href="{{ url('/apps/master/dashboard') }}">
+                Beranda
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Riwayat Notifikasi
+        </li>
+    </ol>
+</nav>
+
+<hr>
 
 <form action="#" method="POST" class="mb-3">
     <div class="form-group">
@@ -89,9 +104,12 @@
                             ? 'text-warning'
                             : 'text-success') }}">
                         {{ $item['tipe']
-                        == "kendala" ? 'Notifikasi Permasalahan' : ($item['tipe'] == 'selesai' ? 'Notifikasi Selesai' : 'Notifikasi Perbaikan') }}</strong>
-                    <span class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : ($item['tipe'] == 'selesai' ? '' : 'pending') }}">
-                        {{ $item['tipe'] == 'kendala' ? 'Kendala' : ($item['tipe'] == "selesai" ? 'Selesai' : 'Sedang Ditangani') }}
+                        == "kendala" ? 'Notifikasi Permasalahan' : ($item['tipe'] == 'selesai' ? 'Notifikasi Selesai' :
+                        'Notifikasi Perbaikan') }}</strong>
+                    <span
+                        class="badge-outline {{ $item['tipe'] == 'kendala' ? 'kendala' : ($item['tipe'] == 'selesai' ? '' : 'pending') }}">
+                        {{ $item['tipe'] == 'kendala' ? 'Kendala' : ($item['tipe'] == "selesai" ? 'Selesai' : 'Sedang
+                        Ditangani') }}
                     </span>
                 </div>
 
@@ -126,7 +144,7 @@
                     <button class="btn btn-outline-warning btn-sm" style="width: 100%">
                         Ditangani Oleh :
                         <strong>
-                        {{ $item["petugas"]["nama"] }}
+                            {{ $item["petugas"]["nama"] }}
                         </strong>
                     </button>
                     @endif
