@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NotifikasiEvent;
+use App\Models\MiniPC;
 use App\Models\Notifikasi;
 use App\Models\PenangananKendala;
 use Illuminate\Http\Request;
@@ -10,12 +12,13 @@ use Illuminate\Support\Facades\DB;
 
 class PenangananMiniPCController extends Controller
 {
-    protected $penanganan, $notifikasi;
+    protected $penanganan, $notifikasi, $mini_pc;
 
     public function __construct()
     {
         $this->notifikasi = new Notifikasi();
         $this->penanganan = new PenangananKendala();
+        $this->mini_pc = new MiniPC();
     }
 
     public function index()
@@ -75,11 +78,17 @@ class PenangananMiniPCController extends Controller
                 "tanggal_penanganan" => date("Y-m-d H:i:s")
             ]);
 
+            $this->mini_pc->where("id", $notifikasi["mini_pc_id"])->update([
+                "is_kendala" => "1"
+            ]);
+
             $notifikasi->update([
                 "tipe" => "sedang ditangani",
                 "petugas_id" => Auth::user()->id,
                 "tanggal_penanganan" => date("Y-m-d H:i:s")
             ]);
+
+            event(new NotifikasiEvent($notifikasi));
 
             DB::commit();
 
@@ -103,14 +112,22 @@ class PenangananMiniPCController extends Controller
 
             $penanganan = $this->penanganan->where("id", $id)->first();
 
-            $this->notifikasi->where("id", $penanganan["notifikasi_id"])->update([
+            $notifikasi = $this->notifikasi->where("id", $penanganan["notifikasi_id"])->first();
+
+            $notifikasi->update([
                 "tipe" => "selesai",
                 "tanggal_solved" => date("Y-m-d H:i:s")
+            ]);
+
+            $this->mini_pc->where("id", $penanganan["mini_pc_id"])->update([
+                "is_kendala" => "0"
             ]);
 
             $penanganan->update([
                 "status_penanganan" => "solved"
             ]);
+
+            event(new NotifikasiEvent($notifikasi));
 
             DB::commit();
 
@@ -121,5 +138,16 @@ class PenangananMiniPCController extends Controller
 
             return back()->with("error", $e->getMessage());
         }
+    }
+
+    public function row_data($mini_pc_id)
+    {
+        $item = $this->mini_pc::where("id", $mini_pc_id)
+            ->first();
+        $html = view('apps.master.monitoring.dashboard-teknisi-row', [
+            'item' => $item,
+        ])->render();
+
+        return response()->json(['html' => $html]);
     }
 }

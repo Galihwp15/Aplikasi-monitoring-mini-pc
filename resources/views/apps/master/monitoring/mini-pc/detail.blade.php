@@ -21,8 +21,8 @@
                 <div class="form-group">
                     <label for="">Status Mini PC</label>
                     <br>
-                    <span class="badge bg-{{ $detail['status'] == "1" ? 'success' : 'danger' }}">
-                        {{ $detail->status == "1" ? "Tidak Kendala" : "Terdapat Kendala" }}
+                    <span class="badge bg-{{ $detail['status'] == " 1" ? 'success' : 'danger' }}">
+                        {{ $detail->status == "1" ? "Aktif" : "Tidak Aktif" }}
                     </span>
                 </div>
                 <div class="form-group mt-3">
@@ -47,7 +47,8 @@
                     </span>
                 </div>
                 <hr>
-                <button style="width: 100%" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <button style="width: 100%" type="button" class="btn btn-primary" data-bs-toggle="modal"
+                    data-bs-target="#exampleModal-{{ $detail['id'] }}">
                     <i class="fa fa-book"></i> Riwayat Kendala Mini PC
                 </button>
             </div>
@@ -55,7 +56,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="exampleModal-{{ $detail['id'] }}" tabindex="-1" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -65,78 +67,33 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <table class="table table-bordered table-striped table-responsive" style="width: 100%">
-                    <thead>
-                        <tr>
-                            <th class="text-center">Tanggal Waktu</th>
-                            <th class="text-center">Suhu</th>
-                            <th class="text-center">Memori</th>
-                            <th>Ditangani Oleh</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                        <tr>
-                            <td class="text-center">20 Juli 2025</td>
-                            <td class="text-center">40*</td>
-                            <td class="text-center">50%</td>
-                            <td>Mohammad Hamdan</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-responsive">
+                    <table id="table-notifikasi" class="table table-bordered table-striped" style="width: 100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tanggal Waktu</th>
+                                <th class="text-center">Suhu</th>
+                                <th class="text-center">Memori</th>
+                                <th class="text-center">CPU</th>
+                                <th>Ditangani Oleh</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($notifikasi as $item)
+                            <tr data-id="{{ $item->id }}">
+                                <td class="text-center">
+                                    {{ \Carbon\Carbon::parse($item['tanggal_notifikasi'])->translatedFormat('d F Y
+                                    H:i:s') }}
+                                </td>
+                                <td class="text-center">{{ $item['suhu'] }}</td>
+                                <td class="text-center">{{ $item['memori'] }}</td>
+                                <td class="text-center">{{ $item['hardisk'] }}</td>
+                                <td>{{ empty($item["petugas"]) ? "-" : $item['petugas']['nama'] }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -157,5 +114,22 @@
     }
 
     document.getElementById("greeting").innerText = getGreeting();
+</script>
+<script>
+    channel.bind('notifikasi-event', function(data) {
+    fetch(`/apps/master/notifikasi/${data.id}/row_detail`)
+        .then(res => res.json())
+        .then(res => {
+            const tbody = document.querySelector('#table-notifikasi tbody');
+            const existingRow = tbody.querySelector(`tr[data-id="${data.id}"]`);
+
+            if (existingRow) {
+                existingRow.outerHTML = res.html;
+            } else {
+                tbody.insertAdjacentHTML('afterbegin', res.html);
+            }
+        });
+});
+
 </script>
 @endsection

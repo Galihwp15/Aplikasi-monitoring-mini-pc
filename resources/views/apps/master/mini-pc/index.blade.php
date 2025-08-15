@@ -41,6 +41,7 @@
                         <th class="text-center">Tanggal Pembelian</th>
                         <th>Spesifikasi</th>
                         <th class="text-center">Status</th>
+                        <th class="text-center">Status Kendala</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -90,6 +91,21 @@
                                     Tidak Aktif
                                 </span>
                                 @endif
+                            @endif
+                        </td>
+                        <td class="text-center">
+                            @if ($item['is_kendala'] == "1")
+                            <span class="badge bg-warning text-white text-uppercase" style="font-size: 14px">
+                                Sedang Ditangani
+                            </span>
+                            @elseif($item['is_kendala'] == "2")
+                            <span class="badge bg-danger text-white text-uppercase" style="font-size: 14px">
+                                Terdapat Kendala
+                            </span>
+                            @elseif($item['is_kendala'] == "0")
+                            <span class="badge bg-success text-white text-uppercase" style="font-size: 14px">
+                                Tidak Ada Kendala
+                            </span>
                             @endif
                         </td>
                         <td class="text-center">

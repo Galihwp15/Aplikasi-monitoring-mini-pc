@@ -39,9 +39,9 @@
                         <th>Nama</th>
                         <th>Username</th>
                         <th class="text-center">Nomor HP</th>
-                        <th>Alamat</th>
                         <th>Wilayah</th>
                         <th class="text-center">Status</th>
+                        <th class="text-center">Approved</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -55,47 +55,70 @@
                         <td>{{ $item['users']['nama'] }}</td>
                         <td>{{ $item['users']['username'] }}</td>
                         <td class="text-center">{{ $item['users']['nomor_hp'] ? $item['users']['nomor_hp'] : '-' }}</td>
-                        <td>{{ $item['users']['alamat'] }}</td>
                         <td>{{ $item['wilayah']['golongan'] }} - {{ $item['wilayah']['daerah'] }}</td>
                         <td class="text-center">
-                            @if ($item['users']['status'] == "1")
-                                @if (Auth::user()->role == "admin")
-                                    <span class="badge bg-danger text-white text-uppercase">
-                                        Non - Aktif
-                                    </span>
-                                @else
-                                <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
-                                    method="POST">
-                                    @csrf
-                                    @method("PUT")
-                                    <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
-                                        class="btn btn-danger btn-sm">
-                                        <i class="fa fa-times"></i> Non - Aktifkan
-                                    </button>
-                                </form>
-                                @endif
-                            @elseif($item['users']['status'] == "0")
-                                @if (Auth::user()->role == "admin")
-                                <span class="badge bg-success text-white text-uppercase">
-                                    Aktif
+                            @if ($item['approved'] == "0")
+                                <span class="badge bg-warning text-white text-uppercase" style="font-size: 14px;">
+                                    Menunggu Persetujuan
                                 </span>
-                                @else
-                                <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
-                                    method="POST">
-                                    @csrf
-                                    @method("PUT")
-                                    <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
-                                        class="btn btn-success btn-sm">
-                                        <i class="fa fa-times"></i> Aktifkan
-                                    </button>
-                                </form>
+                            @elseif($item['approved'] == "1")
+                                @if ($item['users']['status'] == "1")
+                                    @if (Auth::user()->role == "admin")
+                                        <span class="badge bg-success text-white text-uppercase">
+                                            Akun Aktif
+                                        </span>
+                                    @else
+                                    <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
+                                        method="POST">
+                                        @csrf
+                                        @method("PUT")
+                                        <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
+                                            class="btn btn-danger btn-sm">
+                                            <i class="fa fa-times"></i> Non - Aktifkan
+                                        </button>
+                                    </form>
+                                    @endif
+                                @elseif($item['users']['status'] == "0")
+                                    @if (Auth::user()->role == "admin")
+                                    <span class="badge bg-success text-white text-uppercase">
+                                        Aktif
+                                    </span>
+                                    @else
+                                    <form action="{{ url('/apps/master/teknisi/' . $item['id'] . '/change-status') }}"
+                                        method="POST">
+                                        @csrf
+                                        @method("PUT")
+                                        <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
+                                            class="btn btn-success btn-sm">
+                                            <i class="fa fa-times"></i> Aktifkan
+                                        </button>
+                                    </form>
+                                    @endif
                                 @endif
                             @endif
                         </td>
                         <td class="text-center">
+                            @if ($item['approved'] == "0")
+                                <span class="badge bg-danger text-white text-uppercase" style="font-size: 14px;">
+                                    Belum Disetujui Oleh Admin Pusat
+                                </span>
+                            @elseif($item['approved'] == "1")
+                                <span class="badge bg-success text-white text-uppercase" style="font-size: 14px">
+                                    Akun Sudah Disetujui
+                                </span>
+                            @endif
+                        </td>
+                        <td class="text-center">
                             @if (Auth::user()->role == "admin")
-                            -
+                            <button onclick="persetujuanData(`{{ $item['id'] }}`)" type="button" class="btn btn-info btn-sm"
+                                data-toggle="modal" data-target="#exampleModalPersetujuan">
+                                <i class="fa fa-{{ $item['approved'] == "1" ? 'search' : 'check' }}"></i> {{ $item['approved'] == "1" ? 'Detail' : "Persetujuan" }}
+                            </button>
                             @else
+                            <button onclick="persetujuanData(`{{ $item['id'] }}`)" type="button" class="btn btn-info btn-sm"
+                                data-toggle="modal" data-target="#exampleModalPersetujuan">
+                                <i class="fa fa-search }}"></i> Detail
+                            </button>
                             <button onclick="editData(`{{ $item['id'] }}`)" type="button" class="btn btn-warning btn-sm"
                                 data-toggle="modal" data-target="#exampleModalEdit">
                                 <i class="fa fa-edit"></i> Edit
@@ -192,6 +215,24 @@
     </div>
 </div>
 
+<div class="modal fade" id="exampleModalPersetujuan" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    <i class="fa fa-search"></i> Detail Data
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="modal-content-persetujuan">
+
+            </div>
+        </div>
+    </div>
+</div>
+
 @endpush
 
 @push("apps_js")
@@ -207,6 +248,19 @@
             type: "GET",
             success: function(response) {
                 $("#modal-content-edit").html(response)
+            },
+            error: function(error) {
+                console.log(error);
+            }
+        });
+    }
+
+    function persetujuanData(id) {
+        $.ajax({
+            url: "{{ url('/apps/master/teknisi') }}" + "/" + id + "/persetujuan",
+            type: "GET",
+            success: function(response) {
+                $("#modal-content-persetujuan").html(response)
             },
             error: function(error) {
                 console.log(error);

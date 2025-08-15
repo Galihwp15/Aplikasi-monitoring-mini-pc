@@ -11,11 +11,12 @@ use Illuminate\Support\Facades\DB;
 
 class SignInController extends Controller
 {
-    protected $aktifitas_akun;
+    protected $aktifitas_akun, $users;
 
     public function __construct()
     {
         $this->aktifitas_akun = new AktifitasAkun();
+        $this->users = new User();
     }
 
     public function login()
@@ -33,6 +34,12 @@ class SignInController extends Controller
                 'username' => $request->username,
                 'password' => $request->password,
             ];
+
+            $cek = $this->users->where("username", $request->username)->first();
+
+            if ($cek["status"] == "0") {
+                return back()->with("error", "Akun Anda Belum Aktif");
+            }
 
             if (Auth::guard()->attempt($credentials)) {
 

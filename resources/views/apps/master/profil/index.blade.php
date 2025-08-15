@@ -2,7 +2,27 @@
 
 @section("pwa_content")
 
-<h6>Profil Saya</h6>
+<h6>
+    <i class="fa fa-edit"></i> Profil Saya
+</h6>
+
+<hr>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a style="text-decoration: none" href="{{ url('/apps/master/dashboard') }}">
+                Beranda
+            </a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Profil Saya
+        </li>
+    </ol>
+</nav>
+
+<hr>
+
 <div class="card shadow mb-3">
     <div class="card-body">
         <div class="row">
@@ -39,12 +59,12 @@
                 Ubah Password
             </div>
             <div class="col-1">
-                <a href="{{ url('/apps/master/ubah-password') }}" style="text-decoration: none">
+                <a href="{{ url('/apps/master/monitoring/ubah-password') }}" style="text-decoration: none">
                     <i class="fa fa-sign-out"></i>
                 </a>
             </div>
         </div>
-        <hr>
+        {{-- <hr>
         <div class="row">
             <div class="col-1">
                 <i class="fa fa-marker"></i>
@@ -57,7 +77,7 @@
                     <i class="fa fa-sign-out"></i>
                 </a>
             </div>
-        </div>
+        </div> --}}
     </div>
 </div>
 

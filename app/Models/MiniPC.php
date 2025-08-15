@@ -17,8 +17,6 @@ class MiniPC extends Model
 
     public $primaryKey = "id";
 
-    public $timestamps = false;
-
     public function wilayah()
     {
         return $this->belongsTo(Wilayah::class, "wilayah_id");

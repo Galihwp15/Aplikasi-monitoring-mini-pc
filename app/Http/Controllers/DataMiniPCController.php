@@ -2,11 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\TestWebSocket;
 use App\Models\MiniPC;
 use App\Models\Notifikasi;
-use App\Models\UsersWilayah;
-use App\Models\Wilayah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -164,6 +161,7 @@ class DataMiniPCController extends Controller
             DB::beginTransaction();
 
             $data["detail"] = $this->mini_pc->where("id", $id)->first();
+            $data["notifikasi"] = $this->notifikasi->where("mini_pc_id", $data["detail"]["id"])->get();
 
             DB::commit();
 

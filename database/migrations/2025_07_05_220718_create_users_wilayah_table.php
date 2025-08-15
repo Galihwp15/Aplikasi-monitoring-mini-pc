@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string("wilayah_id", 50);
             $table->string("create_by", 50);
             $table->enum("status", ["1", "0"]);
-            $table->timestamps();
         });
     }
 

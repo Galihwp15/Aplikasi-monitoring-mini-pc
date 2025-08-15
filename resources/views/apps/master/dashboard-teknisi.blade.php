@@ -18,9 +18,9 @@
     }
 
     .card-hover:hover .badge-status {
-    color: #fff !important;
-    border-color: #fff !important;
-  }
+        color: #fff !important;
+        border-color: #fff !important;
+    }
 </style>
 @endsection
 
@@ -66,21 +66,26 @@
             <option value="">- Pilih -</option>
             <option value="kendala">Kendala</option>
             <option value="aman">Aman</option>
+            <option value="sedang_ditangani">Sedang Ditangani</option>
         </select>
     </div>
 </form>
 
 <div class="row mt-3" id="mini-pc-list">
     @forelse ($mini_pc as $item)
-    <div class="col-md-6 mb-3 mini-pc-item" data-status="{{ $item['status'] }}">
+    <div class="col-md-6 mb-3 mini-pc-item" data-id="{{ $item['id'] }}" data-is-kendala="{{ $item['is_kendala'] }}">
         <a href="{{ url('/apps/master/monitoring/mini-pc/' . $item['id']) }}" style="text-decoration: none">
             <div class="card text-center shadow card-hover">
                 <div class="card-body">
                     <i class="fa fa-book fa-3x mb-3"></i>
                     <h5 class="card-title">{{ $item["nama_mini_pc"] }}</h5>
 
-                    <span class="badge badge-status border border-{{ $item['status'] == '1' ? 'success' : 'danger' }} text-{{ $item['status'] == "1" ? 'success' : 'danger' }}">
-                        {{ $item['status'] == "1" ? "Tidak" : "Terdapat" }} Kendala
+                    <span
+                        class="badge badge-status
+                        border border-{{ $item['is_kendala'] == '0' ? 'success' : ($item['is_kendala'] == '2' ? 'danger' : 'warning') }}
+                        text-{{ $item['is_kendala'] == '0' ? 'success' : ($item['is_kendala'] == '2' ? 'danger' : 'warning') }}">
+                        {{ $item['is_kendala'] == '0' ? 'Tidak Kendala' : ($item['is_kendala'] == '2' ? 'Terdapat
+                        Kendala' : 'Sedang Ditangani') }}
                     </span>
                 </div>
             </div>
@@ -97,7 +102,7 @@
 @endsection
 
 @section("navigation")
-    @include("apps.layouts.components.navigation")
+@include("apps.layouts.components.navigation")
 @endsection
 
 @section('js')
@@ -116,7 +121,7 @@
 </script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function(){
+    $(document).ready(function(){
     $("#status_mini_pc").on("change", function(){
         let selected = $(this).val();
 
@@ -124,15 +129,55 @@ $(document).ready(function(){
 
         if(selected === "kendala"){
             $(".mini-pc-item").filter(function(){
-                return $(this).data("status") != 0;
+                return $(this).data("is-kendala") == 0;
             }).hide();
         }
         else if(selected === "aman"){
             $(".mini-pc-item").filter(function(){
-                return $(this).data("status") != 1;
+                return $(this).data("is-kendala") == 1;
+            }).hide();
+        } else if (selected === "sedang_ditangani") {
+            $(".mini-pc-item").filter(function(){
+                return $(this).data("is-kendala") == 2;
             }).hide();
         }
     });
 });
+
+channel.bind('notifikasi-event', function (data) {
+    fetch(`/apps/master/monitoring/riwayat-notifikasi/${data.mini_pc_id}/row_data`)
+        .then(res => res.json())
+        .then(res => {
+
+            const container = document.getElementById('mini-pc-list');
+
+            const currentIds = Array.from(container.querySelectorAll('.mini-pc-item'))
+                                    .map(el => el.getAttribute('data-id'));
+
+            const selector = `.mini-pc-item[data-id="${data.mini_pc_id}"]`;
+
+            const existingCard = container.querySelector(selector);
+
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = res.html.trim();
+            const newCard = tempDiv.querySelector('.mini-pc-item');
+            const newStatus = newCard ? newCard.getAttribute('data-is-kendala') : null;
+
+            if (existingCard) {
+                existingCard.outerHTML = res.html;
+            } else {
+                if (newStatus === '0') {
+                    const oldCard = container.querySelector(selector);
+                    if (oldCard) oldCard.remove();
+                } else {
+                    container.insertAdjacentHTML('afterbegin', res.html);
+                }
+            }
+        })
+        .catch(err => {
+            console.error("Error fetch row_data:", err);
+        });
+});
+
 </script>
 @endsection

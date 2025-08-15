@@ -1,6 +1,5 @@
 <?php
 
-use App\Events\TestWebSocket;
 use App\Http\Controllers\AdminCabangController;
 use App\Http\Controllers\AdminPusatController;
 use App\Http\Controllers\AktifitasAkunController;
@@ -17,9 +16,6 @@ use App\Http\Controllers\TeknisiWilayahController;
 use App\Http\Controllers\UbahPasswordController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
-
-Route::post('/save-token', [DashboardController::class, 'saveToken']);
-Route::post('/send-notification', [DashboardController::class, 'sendNotification']);
 
 Route::get("/", [SignInController::class, "login"])->middleware("guest");
 
@@ -46,10 +42,6 @@ Route::prefix("apps")->group(function () {
                 Route::get("/", [ProfilController::class, "index"]);
                 Route::get("/update", [ProfilController::class, "update"]);
             });
-            Route::prefix("ubah-password")->group(function () {
-                Route::get("/", [UbahPasswordController::class, "index"]);
-                Route::post("/", [UbahPasswordController::class, "store"]);
-            });
 
             Route::prefix("admin-pusat")->group(function () {
                 Route::get("/", [AdminPusatController::class, "index"]);
@@ -71,6 +63,9 @@ Route::prefix("apps")->group(function () {
 
             Route::prefix("notifikasi")->group(function() {
                 Route::get("/", [RiwayatNotifikasiController::class, "index_data"]);
+                Route::get("/{id}/row", [RiwayatNotifikasiController::class, "new_table"]);
+                Route::get("/{id}/row_detail", [RiwayatNotifikasiController::class, "new_table_detail"]);
+                Route::get("/export", [RiwayatNotifikasiController::class, "export"]);
             });
 
             Route::prefix("pengerjaan-mini-pc")->group(function() {
@@ -85,6 +80,8 @@ Route::prefix("apps")->group(function () {
                 Route::get("/", [TeknisiWilayahController::class, "index"]);
                 Route::post("/", [TeknisiWilayahController::class, "store"]);
                 Route::get("/{id}/edit", [TeknisiWilayahController::class, "edit"]);
+                Route::get("/{id}/persetujuan", [TeknisiWilayahController::class, "persetujuan"]);
+                Route::put("/{id}/approved-data", [TeknisiWilayahController::class, "approved_data"]);
                 Route::put("/{id}", [TeknisiWilayahController::class, "update"]);
                 Route::delete("/{id}", [TeknisiWilayahController::class, "delete"]);
                 Route::put("/{id}/change-status", [TeknisiWilayahController::class, "change_status"]);
@@ -133,9 +130,15 @@ Route::prefix("apps")->group(function () {
                     Route::get("/{id}", [DataMiniPCController::class, "show"]);
                 });
 
+                Route::prefix("ubah-password")->group(function() {
+                    Route::get("/", [UbahPasswordController::class, "index"]);
+                    Route::post("/", [UbahPasswordController::class, "store"]);
+                });
+
                 Route::prefix("riwayat-notifikasi")->group(function () {
                     Route::get("/",[RiwayatNotifikasiController::class, "index"]);
                     Route::get("/{id}/tangani", [PenangananMiniPCController::class, "ambil_penanganan"]);
+                    Route::get("/{mini_pc_id}/row_data", [PenangananMiniPCController::class, "row_data"]);
                 });
 
                 Route::prefix("pengerjaan-kendala")->group(function() {

@@ -9,7 +9,6 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-
     <title>
         {{ config('app.name') }} - @stack("judul")
     </title>
