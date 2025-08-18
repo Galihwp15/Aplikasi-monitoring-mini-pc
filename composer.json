@@ -10,16 +10,12 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-<<<<<<< HEAD
-=======
-        "google/apiclient": "^2.18",
-        "google/auth": "^1.47",
->>>>>>> e6f48b95086f3cf039c38191447311fa16050092
         "laravel/framework": "^12.0",
         "laravel/reverb": "^1.5",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
         "maatwebsite/excel": "^3.1",
+        "phpoffice/phpspreadsheet": "^1.30",
         "pusher/pusher-php-server": "^7.2"
     },
     "require-dev": {
