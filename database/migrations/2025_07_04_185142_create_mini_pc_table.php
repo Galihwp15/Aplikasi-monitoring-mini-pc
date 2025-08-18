@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string("wilayah_id", 50);
             $table->dateTime("tanggal_pembelian");
             $table->text("spesifikasi")->nullable();
-            $table->enum("is_kendala", ["1", "0"])->default("0");
+            $table->enum("is_kendala", ["1", "0", "2"])->default("0");
             $table->timestamps();
         });
     }

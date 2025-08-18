@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NotifikasiEvent;
 use App\Exports\NotifikasiExport;
+use App\Models\MiniPC;
 use App\Models\Notifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,11 +13,12 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class RiwayatNotifikasiController extends Controller
 {
-    protected $notifikasi;
+    protected $notifikasi, $mini_pc;
 
     public function __construct()
     {
         $this->notifikasi = new Notifikasi();
+        $this->mini_pc = new MiniPC();
     }
 
     public function index()
@@ -48,6 +51,46 @@ class RiwayatNotifikasiController extends Controller
         ])->render();
 
         return response()->json(['html' => $html]);
+    }
+
+    public function postData(Request $request)
+    {
+        try {
+
+            DB::beginTransaction();
+
+            $this->mini_pc->where("id", $request->mini_pc_id)->update([
+                "is_kendala" => "2"
+            ]);
+
+            $data = $this->notifikasi->create([
+                'mini_pc_id' => $request->mini_pc_id,
+                'wilayah_id' => $request->wilayah_id,
+                'tipe' => "kendala",
+                'suhu' => $request->suhu,
+                "memori" => $request->memori,
+                "hardisk" => $request->cpu,
+                "tanggal_notifikasi" => date("Y-m-d H:i:s"),
+            ]);
+
+            event(new NotifikasiEvent($data));
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Data berhasil disimpan',
+                'data' => $data
+            ], 201);
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            return response()->json([
+                "message" => $e->getMessage(),
+                "data" => []
+            ]);
+        }
     }
 
     public function new_table_detail($id)
@@ -87,5 +130,13 @@ class RiwayatNotifikasiController extends Controller
     public function export()
     {
         return Excel::download(new NotifikasiExport, "Data_Riwayat_Notifikasi.xlsx");
+    }
+
+    public function get_notifikasi($id)
+    {
+        $item = Notifikasi::findOrFail($id);
+        $html = view('apps.master.monitoring.riwayat-notifikasi.notifikasi-single', compact('item'))->render();
+
+        return response()->json(['html' => $html]);
     }
 }
