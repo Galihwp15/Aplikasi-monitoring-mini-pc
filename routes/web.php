@@ -139,6 +139,7 @@ Route::prefix("apps")->group(function () {
                     Route::get("/",[RiwayatNotifikasiController::class, "index"]);
                     Route::get("/{id}/tangani", [PenangananMiniPCController::class, "ambil_penanganan"]);
                     Route::get("/{mini_pc_id}/row_data", [PenangananMiniPCController::class, "row_data"]);
+                    Route::get("/{id}/row_notifikasi", [RiwayatNotifikasiController::class, "get_notifikasi"]);
                 });
 
                 Route::prefix("pengerjaan-kendala")->group(function() {
