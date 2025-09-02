@@ -60,37 +60,37 @@
                         <td>{{ $item['spesifikasi'] }}</td>
                         <td class="text-center">
                             @if (Auth::user()->role == "admincabang")
-                                @if ($item['status'] == "1")
-                                <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
-                                    method="POST">
-                                    @csrf
-                                    @method("PUT")
-                                    <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
-                                        class="btn btn-danger btn-sm">
-                                        <i class="fa fa-times"></i> Non - Aktifkan
-                                    </button>
-                                </form>
-                                @elseif($item['status'] == "0")
-                                <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
-                                    method="POST">
-                                    @csrf
-                                    @method("PUT")
-                                    <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
-                                        class="btn btn-success btn-sm">
-                                        <i class="fa fa-check"></i> Aktifkan
-                                    </button>
-                                </form>
-                                @endif
+                            @if ($item['status'] == "1")
+                            <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
+                                method="POST">
+                                @csrf
+                                @method("PUT")
+                                <button onclick="return confirm('Yakin ? Ingin Menon-aktifkan Akun Ini?')" type="submit"
+                                    class="btn btn-danger btn-sm">
+                                    <i class="fa fa-times"></i> Non - Aktifkan
+                                </button>
+                            </form>
+                            @elseif($item['status'] == "0")
+                            <form action="{{ url('/apps/master/mini-pc/' . $item['id'] . '/change-status') }}"
+                                method="POST">
+                                @csrf
+                                @method("PUT")
+                                <button onclick="return confirm('Yakin ? Ingin Mengaktifkan Akun Ini?')" type="submit"
+                                    class="btn btn-success btn-sm">
+                                    <i class="fa fa-check"></i> Aktifkan
+                                </button>
+                            </form>
+                            @endif
                             @elseif(Auth::user()->role == "admin")
-                                @if ($item['status'] == "1")
-                                <span class="badge bg-success text-white text-uppercase">
-                                    Aktif
-                                </span>
-                                @elseif($item['status'] == "0")
-                                <span class="badge bg-danger text-white text-uppercase">
-                                    Tidak Aktif
-                                </span>
-                                @endif
+                            @if ($item['status'] == "1")
+                            <span class="badge bg-success text-white text-uppercase">
+                                Aktif
+                            </span>
+                            @elseif($item['status'] == "0")
+                            <span class="badge bg-danger text-white text-uppercase">
+                                Tidak Aktif
+                            </span>
+                            @endif
                             @endif
                         </td>
                         <td class="text-center">
@@ -151,15 +151,18 @@
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="nama_mini_pc" class="form-label"> Nama Mini PC </label>
-                        <input type="text" class="form-control" name="nama_mini_pc" id="nama_mini_pc" placeholder="Masukkan Nama Mini PC">
+                        <input type="text" class="form-control @error('nama_mini_pc') is-invalid @enderror" name="nama_mini_pc" id="nama_mini_pc"
+                            placeholder="Masukkan Nama Mini PC" value="{{ old('nama_mini_pc') }}">
                     </div>
                     <div class="form-group">
                         <label for="tanggal_pembelian" class="form-label"> Tanggal Pembelian </label>
-                        <input type="datetime-local" class="form-control" name="tanggal_pembelian" id="tanggal_pembelian">
+                        <input type="datetime-local" class="form-control" name="tanggal_pembelian"
+                            id="tanggal_pembelian">
                     </div>
                     <div class="form-group">
                         <label for="spesifikasi" class="form-label"> Spesifikasi </label>
-                        <textarea name="spesifikasi" class="form-control" id="spesifikasi" rows="5" placeholder="Masukkan Spesifikasi"></textarea>
+                        <textarea name="spesifikasi" class="form-control" id="spesifikasi" rows="5"
+                            placeholder="Masukkan Spesifikasi"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">

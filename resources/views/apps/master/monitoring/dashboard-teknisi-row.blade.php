@@ -1,6 +1,7 @@
 <div class="col-md-6 mb-3 mini-pc-item"
      data-id="{{ $item['id'] }}"
-     data-status="{{ $item['status'] }}">
+     data-wilayah="{{ $item['wilayah_id'] }}"
+     data-is-kendala="{{ $item['is_kendala'] }}">
     <a href="{{ url('/apps/master/monitoring/mini-pc/' . $item['id']) }}" style="text-decoration: none">
         <div class="card text-center shadow card-hover">
             <div class="card-body">

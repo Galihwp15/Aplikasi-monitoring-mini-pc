@@ -68,7 +68,8 @@
             </div>
             <div class="modal-body">
                 <div class="table-responsive">
-                    <table id="table-notifikasi" class="table table-bordered table-striped" style="width: 100%">
+                    <table id="table-notifikasi" data-wilayah="{{ Auth::user()->teknisi_wilayah->wilayah_id }}"
+                        class="table table-bordered table-striped" style="width: 100%">
                         <thead>
                             <tr>
                                 <th class="text-center">Tanggal Waktu</th>
@@ -103,20 +104,14 @@
 
 @section('js')
 <script>
-    function getGreeting() {
-        const now = new Date();
-        const hour = now.getHours();
-
-        if (hour >= 4 && hour < 11) return "Selamat Pagi 🌤️";
-        if (hour >= 11 && hour < 15) return "Selamat Siang ☀️";
-        if (hour >= 15 && hour < 18) return "Selamat Sore 🌇";
-        return "Selamat Malam 🌙";
-    }
-
-    document.getElementById("greeting").innerText = getGreeting();
-</script>
-<script>
     channel.bind('notifikasi-event', function(data) {
+
+        const wilayahSaya = document.getElementById('table-notifikasi').getAttribute('data-wilayah');
+
+        if (data.wilayah_id != wilayahSaya) {
+            return;
+        }
+
     fetch(`/apps/master/notifikasi/${data.id}/row_detail`)
         .then(res => res.json())
         .then(res => {

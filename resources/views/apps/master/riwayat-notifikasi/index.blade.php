@@ -29,7 +29,12 @@
     </div>
     <div class="card-body">
         <div class="table-responsive">
+            @if (Auth::user()->role == "admin")
             <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+            @else
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0"
+                data-wilayah="{{ Auth::user()->users_wilayah->wilayah_id }}">
+            @endif
                 <thead>
                     <tr>
                         <th class="text-center">No</th>
@@ -108,8 +113,19 @@
 <script src="{{ url('') }}/vendor/datatables/jquery.dataTables.min.js"></script>
 <script src="{{ url('') }}/vendor/datatables/dataTables.bootstrap4.min.js"></script>
 <script src="{{ url('') }}/js/demo/datatables-demo.js"></script>
+
+@if (Auth::user()->role == "admin")
+
+@else
 <script>
     channel.bind('notifikasi-event', function(data) {
+
+        const wilayahSaya = document.getElementById('dataTable').getAttribute('data-wilayah');
+
+        if (data.wilayah_id != wilayahSaya) {
+            return;
+        }
+
     fetch(`/apps/master/notifikasi/${data.id}/row`)
         .then(res => res.json())
         .then(res => {
@@ -133,4 +149,6 @@
 });
 
 </script>
+@endif
+
 @endpush

@@ -92,11 +92,11 @@
     </div>
 </form>
 
-<div id="notifikasi-list">
+<div id="notifikasi-list" data-wilayah="{{ Auth::user()->teknisi_wilayah->wilayah_id }}">
     @forelse ($riwayat_notifikasi as $item)
         @include("apps.master.monitoring.riwayat-notifikasi.notifikasi-single")
     @empty
-    <div class="d-flex flex-column align-items-center justify-content-center" style="height: 50vh;">
+    <div id="empty-data" class="d-flex flex-column align-items-center justify-content-center" style="height: 50vh;">
         <i class="fas fa-bell-slash" style="font-size: 100px; color: #ccc;"></i>
         <p class="mt-3 mb-0" style="font-size: 22px;">Tidak Ada Riwayat Notifikasi</p>
     </div>
@@ -128,16 +128,25 @@
 </script>
 <script>
     channel.bind('notifikasi-event', function (data) {
+        const wilayahSaya = document.getElementById('notifikasi-list').getAttribute('data-wilayah');
+
+        if (data.wilayah_id != wilayahSaya) {
+            return;
+        }
+
         fetch(`/apps/master/monitoring/riwayat-notifikasi/${data.id}/row_notifikasi`)
             .then(res => res.json())
             .then(res => {
                 alert("Ada Pesan Notifikasi Baru");
 
                 const container = document.getElementById('notifikasi-list');
+                 const emptyMessage = document.getElementById('empty-data');
+                if (emptyMessage) {
+                    emptyMessage.remove();
+                }
                 const existingCard = container.querySelector(`.notif-item[data-id="${data.id}"]`);
 
                 if (existingCard) {
-                    // replace isi card lama
                     existingCard.outerHTML = res.html;
                 } else {
                     // tambahkan card baru di paling atas

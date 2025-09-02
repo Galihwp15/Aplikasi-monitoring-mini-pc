@@ -24,7 +24,14 @@ class DataMiniPCController extends Controller
 
             DB::beginTransaction();
 
-            $data["mini_pc"] = $this->mini_pc->get();
+            if (Auth::user()->role == "admin") {
+                $data["mini_pc"] = $this->mini_pc
+                ->get();
+            } else {
+                $data["mini_pc"] = $this->mini_pc
+                ->where("wilayah_id", Auth::user()->users_wilayah->wilayah->id)
+                ->get();
+            }
 
             DB::commit();
 
@@ -41,6 +48,15 @@ class DataMiniPCController extends Controller
     {
         try {
 
+            $request->validate([
+                'nama_mini_pc' => 'required|string|max:255',
+                'tanggal_pembelian' => 'required|date',
+                'spesifikasi' => 'required|string',
+            ], [
+                'nama_mini_pc.required' => 'Nama Mini PC wajib diisi.',
+                'nama_mini_pc.max' => 'Nama Mini PC tidak boleh lebih dari 255 karakter.',
+            ]);
+
             DB::beginTransaction();
 
             $this->mini_pc->create([
@@ -49,8 +65,6 @@ class DataMiniPCController extends Controller
                 "tanggal_pembelian" => $request->tanggal_pembelian,
                 "spesifikasi" => $request->spesifikasi
             ]);
-
-            // broadcast(new TestWebSocket("Mini PC Baru"));
 
             DB::commit();
 
@@ -172,5 +186,17 @@ class DataMiniPCController extends Controller
 
             return back()->with("error", $e->getMessage());
         }
+    }
+
+    public function updateIp(Request $request)
+    {
+        $miniPc = $this->mini_pc::where('id', $request->mini_pc_id)->first();
+        if ($miniPc) {
+            $miniPc->ip_address = $request->ip_address;
+            $miniPc->save();
+            return response()->json(['message' => 'IP updated successfully'], 200);
+        }
+
+        return response()->json(['message' => 'Mini PC not found'], 404);
     }
 }

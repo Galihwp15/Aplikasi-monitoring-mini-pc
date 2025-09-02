@@ -29,6 +29,7 @@ class RiwayatNotifikasiController extends Controller
 
             $data["riwayat_notifikasi"] = $this->notifikasi
                 ->where("wilayah_id", Auth::user()->teknisi_wilayah->wilayah->id)
+                ->orderBy('tanggal_notifikasi', "DESC")
                 ->get();
 
             DB::commit();
@@ -59,26 +60,36 @@ class RiwayatNotifikasiController extends Controller
 
             DB::beginTransaction();
 
-            $this->mini_pc->where("id", $request->mini_pc_id)->update([
-                "is_kendala" => "2"
-            ]);
+            $message = "";
+            $cek = $this->mini_pc->where("id", $request->mini_pc_id)->first();
 
-            $data = $this->notifikasi->create([
-                'mini_pc_id' => $request->mini_pc_id,
-                'wilayah_id' => $request->wilayah_id,
-                'tipe' => "kendala",
-                'suhu' => $request->suhu,
-                "memori" => $request->memori,
-                "hardisk" => $request->cpu,
-                "tanggal_notifikasi" => date("Y-m-d H:i:s"),
-            ]);
+            if ($cek["is_kendala"] == "0") {
+                $this->mini_pc->where("id", $request->mini_pc_id)->update([
+                    "is_kendala" => "2"
+                ]);
 
-            event(new NotifikasiEvent($data));
+                $data = $this->notifikasi->create([
+                    'mini_pc_id' => $request->mini_pc_id,
+                    'wilayah_id' => $request->wilayah_id,
+                    'tipe' => "kendala",
+                    'suhu' => $request->suhu,
+                    "memori" => $request->memori,
+                    "hardisk" => $request->cpu,
+                    "tanggal_notifikasi" => date("Y-m-d H:i:s"),
+                ]);
+
+                $message = "Data Berhasil di Simpan";
+
+                event(new NotifikasiEvent($data));
+            } else {
+                $data = [];
+                $message = "Tidak Ada Perubahan";
+            }
 
             DB::commit();
 
             return response()->json([
-                'message' => 'Data berhasil disimpan',
+                'message' => $message,
                 'data' => $data
             ], 201);
 
@@ -113,7 +124,8 @@ class RiwayatNotifikasiController extends Controller
                 $data["riwayat_notifikasi"] = $this->notifikasi->get();
             } else {
                 $data["riwayat_notifikasi"] = $this->notifikasi
-                    ->where("wilayah_id", Auth::user()->users_wilayah->wilayah->id)->get();
+                    ->where("wilayah_id", Auth::user()->users_wilayah->wilayah->id)
+                    ->get();
             }
 
             DB::commit();

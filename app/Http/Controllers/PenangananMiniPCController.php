@@ -9,6 +9,7 @@ use App\Models\PenangananKendala;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class PenangananMiniPCController extends Controller
 {
@@ -33,7 +34,6 @@ class PenangananMiniPCController extends Controller
             DB::commit();
 
             return view("apps.master.monitoring.pengerjaan-kendala.index", $data);
-
         } catch (\Exception $e) {
 
             DB::rollBack();
@@ -95,7 +95,6 @@ class PenangananMiniPCController extends Controller
             return redirect()
                 ->to("/apps/master/monitoring/pengerjaan-kendala")
                 ->with("success", "Penanganan Telah di Ambil");
-
         } catch (\Exception $e) {
 
             DB::rollBack();
@@ -107,19 +106,24 @@ class PenangananMiniPCController extends Controller
     public function selesai_ditangani($id)
     {
         try {
-
             DB::beginTransaction();
 
             $penanganan = $this->penanganan->where("id", $id)->first();
-
+            $miniPc = $this->mini_pc->where("id", $penanganan["mini_pc_id"])->first();
             $notifikasi = $this->notifikasi->where("id", $penanganan["notifikasi_id"])->first();
+
+            // Cek jika data tidak ditemukan sebelum melakukan update
+            if (!$penanganan || !$miniPc || !$notifikasi) {
+                DB::rollBack();
+                return back()->with("error", "Data tidak ditemukan.");
+            }
 
             $notifikasi->update([
                 "tipe" => "selesai",
                 "tanggal_solved" => date("Y-m-d H:i:s")
             ]);
 
-            $this->mini_pc->where("id", $penanganan["mini_pc_id"])->update([
+            $miniPc->update([
                 "is_kendala" => "0"
             ]);
 
@@ -127,15 +131,30 @@ class PenangananMiniPCController extends Controller
                 "status_penanganan" => "solved"
             ]);
 
-            event(new NotifikasiEvent($notifikasi));
-
             DB::commit();
+
+            if ($miniPc->ip_address) {
+                try {
+                    $response = Http::timeout(5)->get("http://{$miniPc->ip_address}:8888/reset");
+                    if ($response->successful()) {
+                        // Log atau beri notifikasi jika berhasil
+                        // echo "Perintah reset berhasil dikirim.";
+                    } else {
+                        // Log jika gagal
+                        // echo "Gagal mengirim perintah reset ke perangkat.";
+                    }
+                } catch (\Exception $e) {
+                    // Log jika terjadi error koneksi
+                    // echo "Koneksi ke perangkat gagal: " . $e->getMessage();
+                }
+            }
+            // ========================================================
+
+            event(new NotifikasiEvent($notifikasi)); // letakkan di sini untuk memastikan event terkirim setelah data commit
 
             return back()->with("success", "Kendala Sudah Ditangani");
         } catch (\Exception $e) {
-
             DB::rollBack();
-
             return back()->with("error", $e->getMessage());
         }
     }
@@ -148,6 +167,9 @@ class PenangananMiniPCController extends Controller
             'item' => $item,
         ])->render();
 
-        return response()->json(['html' => $html]);
+        return response()->json([
+            'html' => $html,
+            'wilayah_id' => $item['wilayah_id']
+        ]);
     }
 }

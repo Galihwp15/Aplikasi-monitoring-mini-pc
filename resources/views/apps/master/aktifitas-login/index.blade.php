@@ -48,7 +48,15 @@
                         <td class="text-center">
                             {{ \Carbon\Carbon::parse($item['tanggal_waktu'])->translatedFormat('d F Y H:i:s') }}
                         </td>
-                        <td class="text-center">{{ $item->users->role }}</td>
+                        <td class="text-center">
+                            @if ($item->users->role == "admincabang")
+                                Admin Cabang
+                            @elseif($item->users->role == "admin")
+                                Admin Pusat
+                            @elseif($item->users->role == "teknisi")
+                                Teknisi
+                            @endif
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>

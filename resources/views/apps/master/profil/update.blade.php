@@ -46,7 +46,7 @@
         <div class="form-group">
             <label for="role" class="form-label"> Jabatan </label>
             <input type="text" class="form-control" name="role" id="role" placeholder="Masukkan Posisi Anda"
-                value="{{ Auth::user()->role == " teknisi" ? 'Teknisi' : '' }}" disabled>
+                value="{{ Auth::user()->role == "teknisi" ? 'Teknisi' : '' }}" disabled>
         </div>
     </div>
 </div>

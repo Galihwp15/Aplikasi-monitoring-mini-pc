@@ -71,9 +71,12 @@
     </div>
 </form>
 
-<div class="row mt-3" id="mini-pc-list">
+<div class="row mt-3" id="mini-pc-list" data-wilayah-saya="{{ Auth::user()->teknisi_wilayah->wilayah_id }}">
     @forelse ($mini_pc as $item)
-    <div class="col-md-6 mb-3 mini-pc-item" data-id="{{ $item['id'] }}" data-is-kendala="{{ $item['is_kendala'] }}">
+    <div class="col-md-6 mb-3 mini-pc-item"
+        data-id="{{ $item['id'] }}"
+        data-wilayah="{{ $item['wilayah_id'] }}"
+        data-is-kendala="{{ $item['is_kendala'] }}">
         <a href="{{ url('/apps/master/monitoring/mini-pc/' . $item['id']) }}" style="text-decoration: none">
             <div class="card text-center shadow card-hover">
                 <div class="card-body">
@@ -145,17 +148,18 @@
 });
 
 channel.bind('notifikasi-event', function (data) {
+    const wilayahSaya = document.getElementById('mini-pc-list').getAttribute('data-wilayah-saya');
+
+    if (data.wilayah_id != wilayahSaya) {
+        return;
+    }
+
     fetch(`/apps/master/monitoring/riwayat-notifikasi/${data.mini_pc_id}/row_data`)
         .then(res => res.json())
         .then(res => {
-
             const container = document.getElementById('mini-pc-list');
 
-            const currentIds = Array.from(container.querySelectorAll('.mini-pc-item'))
-                                    .map(el => el.getAttribute('data-id'));
-
-            const selector = `.mini-pc-item[data-id="${data.mini_pc_id}"]`;
-
+            const selector = `.mini-pc-item[data-id="${data.mini_pc_id}"][data-wilayah="${res.wilayah_id}"]`;
             const existingCard = container.querySelector(selector);
 
             const tempDiv = document.createElement('div');

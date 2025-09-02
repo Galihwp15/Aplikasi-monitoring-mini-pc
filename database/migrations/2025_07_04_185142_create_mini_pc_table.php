@@ -19,6 +19,7 @@ return new class extends Migration
             $table->dateTime("tanggal_pembelian");
             $table->text("spesifikasi")->nullable();
             $table->enum("is_kendala", ["1", "0", "2"])->default("0");
+            $table->string("ip_address")->nullable();
             $table->timestamps();
         });
     }

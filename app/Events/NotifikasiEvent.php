@@ -34,7 +34,8 @@ class NotifikasiEvent implements ShouldBroadcast
         return [
             'id' => $this->notifikasi->id,
             'nama_mini_pc' => $this->notifikasi->mini_pc->nama_mini_pc,
-            'mini_pc_id' => $this->notifikasi->mini_pc_id
+            'mini_pc_id' => $this->notifikasi->mini_pc_id,
+            'wilayah_id' => $this->notifikasi->wilayah_id
         ];
     }
 }

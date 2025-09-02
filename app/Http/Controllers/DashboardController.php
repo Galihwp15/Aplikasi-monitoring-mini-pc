@@ -42,11 +42,16 @@ class DashboardController extends Controller
 
             } else if (Auth::user()->role == "admincabang") {
                 $data["aktifitas_akun"] = $this->aktifitas_akun
+                    // ->where("wilyah_id", Auth::user()->users_wilayah->wilayah_id)
                     ->where("role", "teknisi")
                     ->orWhere("role", "admincabang")
                     ->get();
 
                 $data["teknisi"] = $this->teknisi_wilayah
+                    ->where("wilayah_id", Auth::user()->users_wilayah->wilayah_id)
+                    ->count();
+
+                $data["mini_pc"] = $this->mini_pc
                     ->where("wilayah_id", Auth::user()->users_wilayah->wilayah_id)
                     ->count();
 
